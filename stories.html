@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en"><head><style>.sc-placeholder{background:color-mix(in srgb,currentColor 8%,transparent);border:1px solid color-mix(in srgb,currentColor 50%,transparent);border-radius:2px;box-sizing:border-box;overflow:hidden}@keyframes sc-shine{0%{background-position:100% 50%}100%{background-position:0% 50%}}html.sc-dc-streaming .sc-placeholder,html.sc-dc-streaming .sc-interp.sc-missing{position:relative;background:color-mix(in srgb,currentColor 5%,transparent);border-color:transparent}html.sc-dc-streaming .sc-placeholder::before,html.sc-dc-streaming .sc-interp.sc-missing::before{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(217,119,87,0) 25%,rgba(247,225,211,.95) 37%,rgba(217,119,87,0) 63%);background-size:400% 100%;animation:sc-shine 1.4s ease infinite}html.sc-dc-streaming .sc-placeholder:nth-child(n+9 of .sc-placeholder)::before,html.sc-dc-streaming .sc-interp.sc-missing:nth-child(n+9 of .sc-interp.sc-missing)::before{animation:none;background:color-mix(in srgb,currentColor 8%,transparent)}.sc-placeholder-error{padding:4px 8px;font:11px/1.4 ui-monospace,monospace;color:color-mix(in srgb,currentColor 70%,transparent);word-break:break-word}.sc-interp.sc-missing{display:inline-block;width:2em;height:1em;overflow:hidden;vertical-align:text-bottom;background:rgba(255,255,255,.3);border:1px solid rgba(0,0,0,.5);border-radius:2px;box-sizing:border-box;color:transparent;user-select:none}.sc-interp.sc-unresolved{font-family:ui-monospace,monospace;font-size:.85em;color:color-mix(in srgb,currentColor 50%,transparent);background:color-mix(in srgb,currentColor 10%,transparent);border-radius:3px;padding:0 3px}.sc-host.sc-has-error{position:relative}.sc-logic-error{position:absolute;top:8px;left:8px;z-index:2147483647;max-width:60ch;padding:6px 10px;background:#b00020;color:#fff;font:12px/1.4 ui-monospace,monospace;border-radius:4px;white-space:pre-wrap;pointer-events:none}@media print{@page{margin: 0.5cm;}figure,table{break-inside: avoid;}#dc-root,#dc-root > .sc-host{height: auto;}*,*::before,*::after{print-color-adjust: exact;-webkit-print-color-adjust: exact;backdrop-filter: none !important;-webkit-backdrop-filter: none !important;animation-delay: -99s !important;animation-duration: .001s !important;animation-iteration-count: 1 !important;animation-fill-mode: both !important;animation-play-state: running !important;transition-duration: 0s !important;}}</style>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Journalism Matters · Impact Stories</title>
+
+<style>x-dc{display:none!important}</style><link rel="preconnect" href="https://fonts.googleapis.com" data-dc-tpl="1"><style data-dc-tpl="2">/* cyrillic-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("assets/b4aee2c6c0334b3d.woff2") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("assets/3774b678a66b4600.woff2") format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* greek-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("assets/d239a9455d8c9248.woff2") format('woff2');
+  unicode-range: U+1F00-1FFF;
+}
+/* greek */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("assets/9b4e8e0aac86c2cd.woff2") format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("assets/1771837459fcc88a.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("assets/521e24d1741e0c74.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("assets/1dc044f4824fd5af.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("assets/b4aee2c6c0334b3d.woff2") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("assets/3774b678a66b4600.woff2") format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* greek-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("assets/d239a9455d8c9248.woff2") format('woff2');
+  unicode-range: U+1F00-1FFF;
+}
+/* greek */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("assets/9b4e8e0aac86c2cd.woff2") format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("assets/1771837459fcc88a.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("assets/521e24d1741e0c74.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("assets/1dc044f4824fd5af.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("assets/b4aee2c6c0334b3d.woff2") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("assets/3774b678a66b4600.woff2") format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* greek-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("assets/d239a9455d8c9248.woff2") format('woff2');
+  unicode-range: U+1F00-1FFF;
+}
+/* greek */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("assets/9b4e8e0aac86c2cd.woff2") format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("assets/1771837459fcc88a.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("assets/521e24d1741e0c74.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("assets/1dc044f4824fd5af.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Newsreader';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/newsreader/v26/cY9AfjOCX1hbuyalUrK439HyjIJFJpeBZQ.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Newsreader';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/newsreader/v26/cY9AfjOCX1hbuyalUrK439DyjIJFJpeBZQ.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Newsreader';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("assets/662a6e2a1ad4589b.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Newsreader';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/newsreader/v26/cY9AfjOCX1hbuyalUrK439HyjIJFJpeBZQ.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Newsreader';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/newsreader/v26/cY9AfjOCX1hbuyalUrK439DyjIJFJpeBZQ.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Newsreader';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("assets/662a6e2a1ad4589b.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+</style><style data-dc-tpl="3">
+body{margin:0}
+a{color:#1A1A1A}a:hover{color:#9A3412}
+</style><link rel="stylesheet" href="site.css"><script src="gate.js"></script><link rel="icon" type="image/png" href="assets/favicon.png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png"></head>
+<body>
+<div id="dc-root"><div class="sc-host" data-sc-name="stories"><div data-dc-tpl="4" style="font-family: Inter, system-ui, sans-serif; color: rgb(26, 26, 26); background: rgb(255, 255, 255); min-height: 100%;"><header class="hd">
+<div class="wrap hd-top">
+<a class="brand" href="index.html"><img class="logo" src="assets/jm-quill.png" alt="" width="240" height="227"><span class="wordmark">Journalism Matters</span></a>
+<div class="hd-actions">
+<a class="hd-research" href="research.html">Research &amp; data</a>
+<a class="btn btn-accent btn-sm hd-submit" href="#">Submit a story</a>
+<button type="button" class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+</div>
+</div>
+<div class="hd-sub"><div class="wrap hd-row">
+<div class="hd-left">
+<details class="dd pro"><summary aria-haspopup="menu">Purpose <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+<div class="pro-menu" role="menu"><a role="menuitem" href="manifesto.html">Why</a><a role="menuitem" href="sustaining.html">Sustaining journalism</a><a role="menuitem" href="about.html">About us</a></div>
+</details>
+<details class="dd tdd"><summary aria-haspopup="menu">Themes <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+<div class="pro-menu" role="menu"><a role="menuitem" href="stories.html">All impact stories</a><span class="dd-rule" aria-hidden="true"></span><a role="menuitem" href="stories.html">Defending democracy</a><a role="menuitem" href="stories.html">Accountability</a><a role="menuitem" href="stories.html">Local democracy</a><a role="menuitem" href="stories.html">Public health</a><a role="menuitem" href="stories.html">Environment</a><a role="menuitem" href="stories.html">Corruption</a><a role="menuitem" href="stories.html">Human rights</a></div>
+</details>
+<a class="ico" href="map.html" aria-label="Map" title="Map"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></a><a class="ico" href="video.html" aria-label="Video" title="Video"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 13 5.2 3.5a.5.5 0 0 0 .8-.4V7.9a.5.5 0 0 0-.8-.4L16 11"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg></a>
+</div>
+</div></div>
+<div class="mnav wrap" id="mnav" hidden>
+<nav aria-label="Site"><a class="mico" href="map.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>Map</a><a class="mico" href="video.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 13 5.2 3.5a.5.5 0 0 0 .8-.4V7.9a.5.5 0 0 0-.8-.4L16 11"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg>Video</a><a href="research.html">Research &amp; data</a>
+<p class="mlab">Purpose</p><a href="manifesto.html">Why</a><a href="sustaining.html">Sustaining journalism</a><a href="about.html">About us</a>
+<p class="mlab">Themes</p><a href="stories.html">All impact stories</a><a href="stories.html">Defending democracy</a><a href="stories.html">Accountability</a><a href="stories.html">Local democracy</a><a href="stories.html">Public health</a><a href="stories.html">Environment</a><a href="stories.html">Corruption</a><a href="stories.html">Human rights</a></nav>
+<a class="btn btn-accent" href="#">Submit a story</a>
+</div>
+</header><section data-dc-tpl="17" style="max-width: 1240px; margin: 0px auto; padding: 88px 32px 40px; display: flex; flex-direction: column; gap: 24px;"><p data-dc-tpl="18" style="margin: 0px; font-size: 13px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: rgb(178, 58, 30);">Impact stories</p><h1 data-dc-tpl="19" style="margin: 0px; font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: 60px; line-height: 1.05; letter-spacing: -0.02em; max-width: 960px;">Journalism that bore witness, and what changed</h1><p data-dc-tpl="20" style="margin: 0px; font-size: 21px; line-height: 1.55; color: rgb(64, 64, 64); max-width: 760px;">Search and browse documented cases of independent public interest journalism making a difference, by theme, country, type of newsroom and type of impact.</p></section><section data-dc-tpl="21" style="max-width: 1240px; margin: 0px auto; padding: 0px 32px 32px; display: flex; flex-direction: column; gap: 24px;"><form data-dc-tpl="22" role="search" style="display: flex; flex-direction: column; gap: 8px;"><label data-dc-tpl="23" for="story-search" style="font-size: 15px; font-weight: 600;">Search impact stories</label><div data-dc-tpl="24" style="display: flex; flex-wrap: wrap; gap: 8px;"><input data-dc-tpl="25" id="story-search" type="search" placeholder="e.g. pollution, elections, local council, Germany" style="flex: 1 1 320px; min-height: 52px; padding: 0px 16px; border: 1px solid rgb(140, 140, 140); border-radius: 4px; font-style: inherit; font-variant: inherit; font-weight: inherit; font-stretch: inherit; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; font-size: 17px;"><button data-dc-tpl="26" type="button" style="min-height: 52px; padding: 0px 26px; background: rgb(26, 26, 26); color: rgb(255, 255, 255); border: 0px; border-radius: 4px; font-style: inherit; font-variant: inherit; font-stretch: inherit; font-size: inherit; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; font-weight: 500;">Search</button></div></form><div data-dc-tpl="27" style="display: flex; flex-wrap: wrap; gap: 10px;"><a data-dc-tpl="28" href="stories.html" style="text-decoration: none; border: 1px solid rgb(26, 26, 26); background: rgb(26, 26, 26); color: rgb(255, 255, 255); border-radius: 999px; padding: 10px 18px; font-size: 15px; font-weight: 500;">All</a><a data-dc-tpl="29" href="stories.html" style="text-decoration: none; border: 1px solid rgb(199, 199, 199); background: transparent; color: rgb(26, 26, 26); border-radius: 999px; padding: 10px 18px; font-size: 15px; font-weight: 500;">Defending democracy</a><a data-dc-tpl="30" href="stories.html" style="text-decoration: none; border: 1px solid rgb(199, 199, 199); background: transparent; color: rgb(26, 26, 26); border-radius: 999px; padding: 10px 18px; font-size: 15px; font-weight: 500;">Accountability</a><a data-dc-tpl="31" href="stories.html" style="text-decoration: none; border: 1px solid rgb(199, 199, 199); background: transparent; color: rgb(26, 26, 26); border-radius: 999px; padding: 10px 18px; font-size: 15px; font-weight: 500;">Local democracy</a><a data-dc-tpl="32" href="stories.html" style="text-decoration: none; border: 1px solid rgb(199, 199, 199); background: transparent; color: rgb(26, 26, 26); border-radius: 999px; padding: 10px 18px; font-size: 15px; font-weight: 500;">Public health</a><a data-dc-tpl="33" href="stories.html" style="text-decoration: none; border: 1px solid rgb(199, 199, 199); background: transparent; color: rgb(26, 26, 26); border-radius: 999px; padding: 10px 18px; font-size: 15px; font-weight: 500;">Environment</a><a data-dc-tpl="34" href="stories.html" style="text-decoration: none; border: 1px solid rgb(199, 199, 199); background: transparent; color: rgb(26, 26, 26); border-radius: 999px; padding: 10px 18px; font-size: 15px; font-weight: 500;">Corruption</a><a data-dc-tpl="35" href="stories.html" style="text-decoration: none; border: 1px solid rgb(199, 199, 199); background: transparent; color: rgb(26, 26, 26); border-radius: 999px; padding: 10px 18px; font-size: 15px; font-weight: 500;">Human rights</a></div><div data-dc-tpl="36" style="display: flex; flex-wrap: wrap; gap: 16px;"><div data-dc-tpl="37" style="display: flex; flex-direction: column; gap: 6px; flex: 1 1 200px;"><label data-dc-tpl="38" for="f-region" style="font-size: 14px; font-weight: 600;">Region</label><select data-dc-tpl="39" id="f-region" style="min-height: 48px; padding: 0px 12px; border: 1px solid rgb(140, 140, 140); border-radius: 4px; font-style: inherit; font-variant: inherit; font-weight: inherit; font-stretch: inherit; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; font-size: 16px; background: rgb(255, 255, 255);"><option data-dc-tpl="40">All regions</option><option data-dc-tpl="41">Europe</option><option data-dc-tpl="42">North America</option><option data-dc-tpl="43">Africa</option><option data-dc-tpl="44">Asia-Pacific</option><option data-dc-tpl="45">Latin America</option><option data-dc-tpl="46">Middle East</option></select></div><div data-dc-tpl="47" style="display: flex; flex-direction: column; gap: 6px; flex: 1 1 200px;"><label data-dc-tpl="48" for="f-outlet" style="font-size: 14px; font-weight: 600;">Type of newsroom</label><select data-dc-tpl="49" id="f-outlet" style="min-height: 48px; padding: 0px 12px; border: 1px solid rgb(140, 140, 140); border-radius: 4px; font-style: inherit; font-variant: inherit; font-weight: inherit; font-stretch: inherit; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; font-size: 16px; background: rgb(255, 255, 255);"><option data-dc-tpl="50">All newsrooms</option><option data-dc-tpl="51">Local</option><option data-dc-tpl="52">Regional</option><option data-dc-tpl="53">National</option><option data-dc-tpl="54">Nonprofit</option></select></div><div data-dc-tpl="55" style="display: flex; flex-direction: column; gap: 6px; flex: 1 1 200px;"><label data-dc-tpl="56" for="f-impact" style="font-size: 14px; font-weight: 600;">Type of impact</label><select data-dc-tpl="57" id="f-impact" style="min-height: 48px; padding: 0px 12px; border: 1px solid rgb(140, 140, 140); border-radius: 4px; font-style: inherit; font-variant: inherit; font-weight: inherit; font-stretch: inherit; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; font-size: 16px; background: rgb(255, 255, 255);"><option data-dc-tpl="58">All impact types</option><option data-dc-tpl="59">Policy or law change</option><option data-dc-tpl="60">Official investigation</option><option data-dc-tpl="61">Resignation or accountability</option><option data-dc-tpl="62">Civic mobilisation</option><option data-dc-tpl="63">Clean-up or remedy</option></select></div><div data-dc-tpl="64" style="display: flex; flex-direction: column; gap: 6px; flex: 1 1 200px;"><label data-dc-tpl="65" for="f-sort" style="font-size: 14px; font-weight: 600;">Sort by</label><select data-dc-tpl="66" id="f-sort" style="min-height: 48px; padding: 0px 12px; border: 1px solid rgb(140, 140, 140); border-radius: 4px; font-style: inherit; font-variant: inherit; font-weight: inherit; font-stretch: inherit; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; font-size: 16px; background: rgb(255, 255, 255);"><option data-dc-tpl="67">Most recent</option><option data-dc-tpl="68">Oldest</option><option data-dc-tpl="69">Country (A–Z)</option></select></div></div></section><section data-dc-tpl="70" style="max-width: 1240px; margin: 0px auto; padding: 16px 32px 88px; border-top: 1px solid rgb(229, 229, 229);"><p data-dc-tpl="71" style="margin: 24px 0px 28px; font-size: 15px; color: rgb(89, 89, 89);">Showing 10 stories</p><div data-dc-tpl="72" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 48px 32px;"><a data-dc-tpl="73" href="story-potsdam.html" style="text-decoration: none; display: flex; flex-direction: column; gap: 12px;"><img data-dc-tpl="74" src="assets/283c5fea6d85f231.jpg" alt="" style="display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: rgb(26, 26, 26);"><span data-dc-tpl="75" style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: rgb(178, 58, 30);">Defending democracy</span><span data-dc-tpl="76" style="font-family: Newsreader, Georgia, serif; font-weight: 600; font-size: 24px; line-height: 1.2;">A secret meeting near Potsdam, and the millions who took to the streets</span><span data-dc-tpl="77" style="font-size: 15px; line-height: 1.5; color: rgb(64, 64, 64);">CORRECTIV · Germany · 2024</span><span data-dc-tpl="78" style="font-size: 15px; line-height: 1.5; color: rgb(64, 64, 64);"><strong data-dc-tpl="79" style="color: rgb(26, 26, 26);">Impact:</strong> More than three million people joined pro-democracy protests, and a senior AfD aide who attended was ousted.</span></a><a data-dc-tpl="80" href="story-bickershaw.html" style="text-decoration: none; display: flex; flex-direction: column; gap: 12px;"><img src="assets/bickershaw.jpg" alt="" style="display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: rgb(26, 26, 26);"><span data-dc-tpl="82" style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: rgb(178, 58, 30);">Environment</span><span data-dc-tpl="83" style="font-family: Newsreader, Georgia, serif; font-weight: 600; font-size: 24px; line-height: 1.2;">A mountain of illegal waste in a Wigan village, and the reporting that forced action</span><span data-dc-tpl="84" style="font-size: 15px; line-height: 1.5; color: rgb(64, 64, 64);">Manchester Evening News · United Kingdom · 2025–26</span><span data-dc-tpl="85" style="font-size: 15px; line-height: 1.5; color: rgb(64, 64, 64);"><strong data-dc-tpl="86" style="color: rgb(26, 26, 26);">Impact:</strong> Site closure orders, five arrests and a government-funded clean-up of around 25,000 tonnes of waste.</span></a><a data-dc-tpl="87" href="story-poisoned.html" style="text-decoration: none; display: flex; flex-direction: column; gap: 12px;"><span data-dc-tpl="88" style="aspect-ratio: 16 / 9; background: rgb(237, 235, 231); display: flex; align-items: center; justify-content: center; color: rgb(89, 89, 89); font-size: 14px;">[Lead image]</span><span data-dc-tpl="89" style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: rgb(178, 58, 30);">Environment</span><span data-dc-tpl="90" style="font-family: Newsreader, Georgia, serif; font-weight: 600; font-size: 24px; line-height: 1.2;">Poisoned: how a local newspaper exposed the lead factory regulators had stopped watching</span><span data-dc-tpl="91" style="font-size: 15px; line-height: 1.5; color: rgb(64, 64, 64);">Tampa Bay Times · United States · 2021</span><span data-dc-tpl="92" style="font-size: 15px; line-height: 1.5; color: rgb(64, 64, 64);"><strong data-dc-tpl="93" style="color: rgb(26, 26, 26);">Impact:</strong> Federal fines of more than $319,000, safer conditions for workers and a Pulitzer Prize.</span></a><a href="story-civio.html" style="text-decoration: none; display: flex; flex-direction: column; gap: 12px;">
+{slot}
+<span style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: rgb(178, 58, 30);">Accountability</span>
+<span style="font-family: Newsreader, Georgia, serif; font-weight: 600; font-size: 24px; line-height: 1.2;">Opening the black box: the nonprofit that won the right to see a government algorithm</span>
+<span style="font-size: 15px; line-height: 1.5; color: rgb(64, 64, 64);">Civio · Spain · 2025</span>
+<span style="font-size: 15px; line-height: 1.5; color: rgb(64, 64, 64);"><strong style="color: rgb(26, 26, 26);">Impact:</strong> Spain’s Supreme Court ordered the Government to release the source code of the software that decides who gets help with electricity bills.</span>
+</a><a href="story-elpais.html" style="text-decoration: none; display: flex; flex-direction: column; gap: 12px;">
+<img src="assets/elpais.jpg" alt="" style="display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: center 12%; background: rgb(26, 26, 26);">
+<span style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: rgb(178, 58, 30);">Human rights</span>
+<span style="font-family: Newsreader, Georgia, serif; font-weight: 600; font-size: 24px; line-height: 1.2;">Breaking the silence: how El País documented abuse in Spain’s Catholic Church</span>
+<span style="font-size: 15px; line-height: 1.5; color: rgb(64, 64, 64);">El País · Spain · 2018–26</span>
+<span style="font-size: 15px; line-height: 1.5; color: rgb(64, 64, 64);"><strong style="color: rgb(26, 26, 26);">Impact:</strong> A parliamentary-mandated inquiry by the Ombudsman and, in 2026, a state-backed system of reparations paid by the Church.</span>
+</a><a href="story-ghana.html" style="text-decoration: none; display: flex; flex-direction: column; gap: 12px;">
+{slot}
+<span style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: rgb(178, 58, 30);">Corruption</span>
+<span style="font-family: Newsreader, Georgia, serif; font-weight: 600; font-size: 24px; line-height: 1.2;">Ghost names: how a small newsroom exposed a payroll fraud in Ghana’s National Service</span>
+<span style="font-size: 15px; line-height: 1.5; color: rgb(64, 64, 64);">The Fourth Estate · Ghana · 2024–25</span>
+<span style="font-size: 15px; line-height: 1.5; color: rgb(64, 64, 64);"><strong style="color: rgb(26, 26, 26);">Impact:</strong> A presidential investigation, charges against 12 people over a GH¢548 million fraud, and reform of the National Service.</span>
+</a><a href="story-greenbelt.html" style="text-decoration: none; display: flex; flex-direction: column; gap: 12px;">
+{slot}
+<span style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: rgb(178, 58, 30);">Corruption</span>
+<span style="font-family: Newsreader, Georgia, serif; font-weight: 600; font-size: 24px; line-height: 1.2;">The Greenbelt scandal: how two newsrooms followed the land and the money</span>
+<span style="font-size: 15px; line-height: 1.5; color: rgb(64, 64, 64);">The Narwhal / Toronto Star · Canada · 2022–23</span>
+<span style="font-size: 15px; line-height: 1.5; color: rgb(64, 64, 64);"><strong style="color: rgb(26, 26, 26);">Impact:</strong> Two ministers resigned, the Premier reversed his decision and apologised, and the RCMP opened an investigation.</span>
+</a><a href="story-guptaleaks.html" style="text-decoration: none; display: flex; flex-direction: column; gap: 12px;">
+{slot}
+<span style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: rgb(178, 58, 30);">Defending democracy</span>
+<span style="font-family: Newsreader, Georgia, serif; font-weight: 600; font-size: 24px; line-height: 1.2;">#GuptaLeaks: the emails that exposed the capture of a state</span>
+<span style="font-size: 15px; line-height: 1.5; color: rgb(64, 64, 64);">amaBhungane, Daily Maverick and News24 · South Africa · 2017</span>
+<span style="font-size: 15px; line-height: 1.5; color: rgb(64, 64, 64);"><strong style="color: rgb(26, 26, 26);">Impact:</strong> More than 70 exposés became a cornerstone of the Zondo Commission, the official inquiry into state capture.</span>
+</a><a href="story-pfas.html" style="text-decoration: none; display: flex; flex-direction: column; gap: 12px;">
+<img src="assets/pfas.jpg" alt="" style="display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: center 40%; background: rgb(26, 26, 26);">
+<span style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: rgb(178, 58, 30);">Environment</span>
+<span style="font-family: Newsreader, Georgia, serif; font-weight: 600; font-size: 24px; line-height: 1.2;">Forever chemicals in the Blue Mountains: the reporting that made Sydney test its water</span>
+<span style="font-size: 15px; line-height: 1.5; color: rgb(64, 64, 64);">The Sydney Morning Herald · Australia · 2024–25</span>
+<span style="font-size: 15px; line-height: 1.5; color: rgb(64, 64, 64);"><strong style="color: rgb(26, 26, 26);">Impact:</strong> Testing began, two dams were cut off from supply, a PFAS treatment system was installed and Parliament held an inquiry.</span>
+</a><a href="story-unfounded.html" style="text-decoration: none; display: flex; flex-direction: column; gap: 12px;">
+{slot}
+<span style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: rgb(178, 58, 30);">Accountability</span>
+<span style="font-family: Newsreader, Georgia, serif; font-weight: 600; font-size: 24px; line-height: 1.2;">Unfounded: the investigation that made Canada’s police reopen thousands of sexual assault cases</span>
+<span style="font-size: 15px; line-height: 1.5; color: rgb(64, 64, 64);">The Globe and Mail · Canada · 2017</span>
+<span style="font-size: 15px; line-height: 1.5; color: rgb(64, 64, 64);"><strong style="color: rgb(26, 26, 26);">Impact:</strong> More than 100 police services reviewed their cases; 37,272 files were or would be reviewed and 402 were reopened.</span>
+</a></div></section><section data-dc-tpl="94" style="background: rgb(245, 244, 241);"><div data-dc-tpl="95" style="max-width: 1240px; margin: 0px auto; padding: 72px 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 40px; align-items: end;"><div data-dc-tpl="96" style="display: flex; flex-direction: column; gap: 12px;"><h2 data-dc-tpl="97" style="margin: 0px; font-family: Newsreader, Georgia, serif; font-weight: 600; font-size: 34px;">Know a story that made a difference?</h2><p data-dc-tpl="98" style="margin: 0px; font-size: 18px; line-height: 1.6; color: rgb(64, 64, 64);">Newsrooms, journalists and readers can nominate reporting that led to real change.</p></div><div data-dc-tpl="99"><a data-dc-tpl="100" href="#" style="display: inline-block; text-decoration: none; background: rgb(178, 58, 30); color: rgb(255, 255, 255); padding: 14px 22px; border-radius: 4px; font-weight: 500;">Submit a story</a></div></div></section><footer class="ft"><div class="wrap ft-grid">
+<div><p class="ft-name">Journalism Matters</p><p>Journalism Matters Limited, a company limited by guarantee registered in England and Wales, no. [COMPANY NUMBER]. 17 Barnsbury Street, London N1 1PW.</p></div>
+<nav aria-label="Explore"><a href="stories.html">Impact Stories</a><a href="map.html">Map</a><a href="manifesto.html">Why</a><a href="research.html">Research &amp; Data</a><a href="sustaining.html">Sustaining Journalism</a></nav>
+<nav aria-label="Organisation"><a href="about.html">About &amp; governance</a><a href="about.html#board">Board</a><a href="sustaining.html">Support us</a><a href="about.html#contact">Contact</a></nav>
+<nav aria-label="Legal"><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Accessibility</a></nav>
+</div>
+</footer></div></div></div>
+
+
+
+<script src="site.js"></script></body></html>

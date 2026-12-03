@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Map · Journalism Matters</title>
+<link rel="stylesheet" href="site.css"><script src="gate.js"></script><link rel="icon" type="image/png" href="assets/favicon.png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+</head><body>
+<header class="hd">
+<div class="wrap hd-top">
+<a class="brand" href="index.html"><img class="logo" src="assets/jm-quill.png" alt="" width="240" height="227"><span class="wordmark">Journalism Matters</span></a>
+<div class="hd-actions">
+<a class="hd-research" href="research.html">Research &amp; data</a>
+<a class="btn btn-accent btn-sm hd-submit" href="#">Submit a story</a>
+<button type="button" class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+</div>
+</div>
+<div class="hd-sub"><div class="wrap hd-row">
+<div class="hd-left">
+<details class="dd pro"><summary aria-haspopup="menu">Purpose <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+<div class="pro-menu" role="menu"><a role="menuitem" href="manifesto.html">Why</a><a role="menuitem" href="sustaining.html">Sustaining journalism</a><a role="menuitem" href="about.html">About us</a></div>
+</details>
+<details class="dd tdd"><summary aria-haspopup="menu">Themes <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+<div class="pro-menu" role="menu"><a role="menuitem" href="stories.html">All impact stories</a><span class="dd-rule" aria-hidden="true"></span><a role="menuitem" href="stories.html">Defending democracy</a><a role="menuitem" href="stories.html">Accountability</a><a role="menuitem" href="stories.html">Local democracy</a><a role="menuitem" href="stories.html">Public health</a><a role="menuitem" href="stories.html">Environment</a><a role="menuitem" href="stories.html">Corruption</a><a role="menuitem" href="stories.html">Human rights</a></div>
+</details>
+<a class="ico" href="map.html" aria-label="Map" title="Map"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></a><a class="ico" href="video.html" aria-label="Video" title="Video"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 13 5.2 3.5a.5.5 0 0 0 .8-.4V7.9a.5.5 0 0 0-.8-.4L16 11"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg></a>
+</div>
+</div></div>
+<div class="mnav wrap" id="mnav" hidden>
+<nav aria-label="Site"><a class="mico" href="map.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>Map</a><a class="mico" href="video.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 13 5.2 3.5a.5.5 0 0 0 .8-.4V7.9a.5.5 0 0 0-.8-.4L16 11"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg>Video</a><a href="research.html">Research &amp; data</a>
+<p class="mlab">Purpose</p><a href="manifesto.html">Why</a><a href="sustaining.html">Sustaining journalism</a><a href="about.html">About us</a>
+<p class="mlab">Themes</p><a href="stories.html">All impact stories</a><a href="stories.html">Defending democracy</a><a href="stories.html">Accountability</a><a href="stories.html">Local democracy</a><a href="stories.html">Public health</a><a href="stories.html">Environment</a><a href="stories.html">Corruption</a><a href="stories.html">Human rights</a></nav>
+<a class="btn btn-accent" href="#">Submit a story</a>
+</div>
+</header>
+<main>
+<h1 class="sr-only">Map of impact stories</h1>
+<section class="gsec gonly"><div>
+<div id="globe-wrap" class="gglobe"><canvas id="globe" role="img" aria-label="Globe marking where each impact story happened. Drag to turn it, scroll or use the buttons to zoom, and click a red dot to read the story."></canvas><div id="pins"></div>
+<div class="zoombar" role="group" aria-label="Zoom"><button type="button" id="zin" aria-label="Zoom in" title="Zoom in">+</button><button type="button" id="zout" aria-label="Zoom out" title="Zoom out">−</button><button type="button" id="zreset" aria-label="Reset view" title="Reset view"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button></div>
+<p class="zhint">Drag to turn · scroll or pinch to zoom · click a red dot to read the story</p></div>
+</div></section>
+<section class="wrap two" style="padding-top:64px;padding-bottom:88px;align-items:end;gap:40px">
+<div style="display:flex;flex-direction:column;gap:12px"><h2 class="h2" style="font-size:34px">Help us fill the map</h2>
+<p class="p" style="font-size:18px">The Beta shows our first documented stories. Newsrooms, journalists and readers anywhere in the world can nominate reporting that led to real change.</p></div>
+<div style="display:flex;flex-wrap:wrap;gap:12px"><a class="btn btn-accent" href="#">Submit a story</a><a class="btn btn-outline" href="stories.html">Browse all stories</a></div>
+</section>
+</main>
+<footer class="ft"><div class="wrap ft-grid">
+<div><p class="ft-name">Journalism Matters</p><p>Journalism Matters Limited, a company limited by guarantee registered in England and Wales, no. [COMPANY NUMBER]. 17 Barnsbury Street, London N1 1PW.</p></div>
+<nav aria-label="Explore"><a href="stories.html">Impact Stories</a><a href="map.html">Map</a><a href="manifesto.html">Why</a><a href="research.html">Research &amp; Data</a><a href="sustaining.html">Sustaining Journalism</a></nav>
+<nav aria-label="Organisation"><a href="about.html">About &amp; governance</a><a href="about.html#board">Board</a><a href="sustaining.html">Support us</a><a href="about.html#contact">Contact</a></nav>
+<nav aria-label="Legal"><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Accessibility</a></nav>
+</div>
+</footer>
+<script src="site.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/d3-array@3.2.4/dist/d3-array.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/d3-geo@3.1.1/dist/d3-geo.min.js"></script>
+<script src="map.js"></script>
+<script>window.echarts = { registerMap: function (name, geo) { if (name === "world" && window.JM_setWorld) window.JM_setWorld(geo); } };</script>
+<script src="https://cdn.jsdelivr.net/npm/echarts@4.9.0/map/js/world.js" async></script>
+</body></html>
