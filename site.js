@@ -90,3 +90,30 @@
     render('latest');
   }
 }
+
+/* Story pages: glide to the section named in the link (#story, #impact, #why) and highlight it */
+(() => {
+  const IDS = ['story', 'impact', 'why'];
+  if (!document.querySelector('article h2[id]')) return;
+  const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const flash = (sec) => { sec.classList.remove('jm-focus'); void sec.offsetWidth; sec.classList.add('jm-focus'); setTimeout(() => sec.classList.remove('jm-focus'), 3200); };
+  const go = (fromTop) => {
+    const id = location.hash.slice(1);
+    if (!IDS.includes(id)) return;
+    const h = document.getElementById(id), sec = h && h.closest('section');
+    if (!h || !sec) return;
+    if (reduce) { h.scrollIntoView(); flash(sec); return; }
+    if (fromTop) window.scrollTo(0, 0);
+    setTimeout(() => { h.scrollIntoView({ behavior: 'smooth', block: 'start' }); setTimeout(() => flash(sec), 700); }, fromTop ? 400 : 0);
+  };
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  const start = () => go(true);
+  const html = document.documentElement;
+  const ready = () => {
+    if (!html.classList.contains('jm-locked')) return start();
+    const mo = new MutationObserver(() => { if (!html.classList.contains('jm-locked')) { mo.disconnect(); start(); } });
+    mo.observe(html, { attributes: true, attributeFilter: ['class'] });
+  };
+  if (document.readyState === 'complete') ready(); else window.addEventListener('load', ready);
+  window.addEventListener('hashchange', () => go(false));
+})();

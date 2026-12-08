@@ -718,3 +718,15 @@ article h2[id]{scroll-margin-top:24px}
 .mc-logo-row .mc-pubs{justify-content:flex-start;max-width:none;gap:6px}
 .mc-logo-row .mc-pub{font-size:15px;padding:5px 10px;border-right:0;border-left:3px solid var(--accent);text-align:left}
 .mc-logo-row .mc-logo{height:38px;max-width:200px;object-position:left center}
+
+/* Story pages: arriving at a section from a Story / Impact / Why it matters button */
+article section.jm-focus{animation:jmGlow 2.8s ease-out;border-radius:12px}
+@keyframes jmGlow{0%{box-shadow:0 0 0 0 rgba(252,239,231,0);background-color:rgba(252,239,231,0)}18%{box-shadow:0 0 0 20px #FCEFE7;background-color:#FCEFE7}65%{box-shadow:0 0 0 20px #FCEFE7;background-color:#FCEFE7}100%{box-shadow:0 0 0 20px rgba(252,239,231,0);background-color:rgba(252,239,231,0)}}
+article section.jm-focus > h2::before{content:"";display:block;height:3px;width:0;background:var(--accent);border-radius:2px;margin-bottom:12px;animation:jmBar .7s .15s cubic-bezier(.6,0,.2,1) forwards}
+@keyframes jmBar{to{width:56px}}
+article section.jm-focus > *:not(h2){animation:jmRise .6s cubic-bezier(.2,.75,.2,1) both}
+article section.jm-focus > *:nth-child(2){animation-delay:.12s}
+article section.jm-focus > *:nth-child(3){animation-delay:.22s}
+article section.jm-focus > *:nth-child(n+4){animation-delay:.32s}
+@keyframes jmRise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){article section.jm-focus,article section.jm-focus > *{animation:none}article section.jm-focus > h2::before{animation:none;width:56px}}
