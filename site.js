@@ -69,8 +69,8 @@
         </div></article>`;
     const box = (href, title, text, cta) => `<a class="xbox" href="${esc(href)}"><h4>${title}</h4><p>${esc(text || '')}</p><span class="xbox-cta">${cta} <span class="ar">→</span></span></a>`;
     const xcard = (s) => `<article class="mcard">
-        <div class="mc-top"><p class="kicker">${esc(s.theme)}</p>${pubs(s)}</div>
         <a class="mc-img" href="${esc(s.href)}" tabindex="-1" aria-hidden="true">${art(s, 'st-img')}</a>
+        <div class="mc-logo-row">${pubs(s)}</div>
         <h3 class="mc-t"><a href="${esc(s.href)}">${esc(s.title)}</a></h3>
         <p class="mc-x">${esc(s.impact)}</p>
         <p class="mc-m">${esc(s.meta.split(' · ').slice(1).join(' · '))}</p>
