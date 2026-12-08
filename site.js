@@ -36,6 +36,7 @@
     'story-greenbelt.html': '<path d="M10 10v.2A3 3 0 0 1 8.9 16H5a3 3 0 0 1-1-5.8V10a3 3 0 0 1 6 0z"/><path d="M7 16v6"/><path d="M13 19v3"/><path d="M12 19h8.3a1 1 0 0 0 .7-1.7L18 14h.3a1 1 0 0 0 .7-1.7L16 9h.2a1 1 0 0 0 .8-1.7L13 3l-1.4 1.5"/>',
     'story-poisoned.html': '<path d="M2 20V9l5 3V9l5 3V9l5 3V4h4v16z"/><path d="M2 20h20"/><path d="M7 16h1M12 16h1M17 16h1"/><path d="M18 4V2"/>',
     'story-unfounded.html': '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h4"/><path d="M14 2v6h6"/><path d="M20 8v3"/><circle cx="16.5" cy="17.5" r="3.5"/><path d="m21 22-2-2"/>',
+    'story-towing.html': '<path d="M2 17V9h7l3 4h4v4"/><circle cx="6" cy="17" r="2"/><circle cx="17" cy="17" r="2"/><path d="M8 17h7"/><path d="M16 13V6l5-3"/><path d="M21 3v4a2 2 0 1 1-2 2"/>',
     'story-guptaleaks.html': '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="m2 7 10 7 10-7"/><path d="M17 2l1 2M20 3l-1.5 1.5"/>',
   };
   const art = (s, cls) => {
@@ -69,9 +70,13 @@
     const POPULAR = ['story-greenbelt.html', 'story-guptaleaks.html', 'story-poisoned.html', 'story-unfounded.html', 'story-elpais.html', 'story-bickershaw.html', 'story-pfas.html', 'story-ghana.html', 'story-civio.html'];
     const render = (mode) => {
       const feat = data.find((s) => s.featured) || data[0];
-      let rest = data.filter((s) => s !== feat);
+      const TOP = 'story-towing.html';
+      const top = data.find((s) => s.href === TOP);
+      let rest = data.filter((s) => s !== feat && s !== top);
       if (mode === 'popular') rest = [...rest].sort((a, b) => POPULAR.indexOf(a.href) - POPULAR.indexOf(b.href));
       feedEl.innerHTML = lead(feat) + `<div class="side-stories">${rest.slice(0, 2).map(side).join('')}</div>`;
+      const trEl = document.getElementById('topright');
+      if (trEl && top) trEl.innerHTML = side(top).replace('<p class="kicker">', '<p class="kicker">Pulitzer Prize 2026 · ');
       const moreEl = document.getElementById('more');
       if (moreEl) moreEl.innerHTML = rest.slice(2).map(card).join('');
       for (const b of document.querySelectorAll('.feed button')) b.setAttribute('aria-pressed', String(b.dataset.feed === mode));
