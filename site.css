@@ -662,3 +662,8 @@ article h2[id]{scroll-margin-top:24px}
 .mc-m{margin:0 4px;font-size:12.5px;color:var(--muted)}
 .mcard .st-btns{margin:4px 4px 0;gap:6px}
 .mcard .sbtn{font-size:12px;padding:6px 10px}
+
+.st-krow{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.st-krow .kicker{margin:0}
+.st-krow .mc-logo{height:30px;max-width:150px}
+.st .st-krow img.mc-logo{width:auto;aspect-ratio:auto;background:transparent;object-fit:contain;flex:none}
