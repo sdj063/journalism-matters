@@ -593,3 +593,26 @@ html.jm-locked body > *:not(#jm-gate){display:none!important}
 /* Story pages: line the title block up with the page's left edge */
 article > div:first-child{max-width:1240px!important}
 article > div:first-child > *{max-width:880px}
+
+/* Homepage story cards: title, illustration, then story / impact / why boxes */
+.xcards{display:flex;flex-direction:column;gap:32px;margin-top:20px}
+.xcard{background:#fff;border:1px solid var(--rule);border-radius:14px;padding:28px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(0,0,0,.06)}
+.xcard-h{margin-bottom:18px}
+.xcard-h .kicker{margin:0 0 8px}
+.xcard-t{margin:0;font-family:Newsreader,Georgia,serif;font-weight:400;font-size:32px;line-height:1.15;letter-spacing:-.015em}
+.xcard-t a{color:var(--ink);text-decoration:none}
+.xcard-t a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.xcard-img{display:block;border-radius:10px;overflow:hidden;margin-bottom:20px}
+.xcard-img .st-img{display:flex;width:100%;aspect-ratio:3/1;object-fit:cover;margin:0;border:0}
+.xboxes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.xbox{display:flex;flex-direction:column;background:var(--stone);border-radius:10px;padding:18px 20px;text-decoration:none;color:var(--ink);transition:background .2s ease,transform .2s ease}
+.xbox:hover,.xbox:focus-visible{background:var(--stone2);transform:translateY(-2px)}
+.xbox:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.xbox h4{margin:0 0 8px;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.xbox p{margin:0 0 14px;font-size:15.5px;line-height:1.55;color:var(--body);flex:1}
+.xbox-cta{font-size:14px;font-weight:600;color:var(--ink)}
+.xbox-cta .ar{display:inline-block;transition:transform .2s ease}
+.xbox:hover .xbox-cta .ar{transform:translateX(4px)}
+article h2[id]{scroll-margin-top:24px}
+@media(max-width:899px){.xboxes{grid-template-columns:minmax(0,1fr)}.xcard{padding:20px}.xcard-t{font-size:26px}.xcard-img .st-img{aspect-ratio:16/9}}
+@media (prefers-reduced-motion:reduce){.xbox,.xbox-cta .ar{transition:none}}
