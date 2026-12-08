@@ -244,7 +244,7 @@
 }
 
 /* Journalism Matters: shared header, footer and new-page styles (static copy of the React site) */
-:root{--ink:#1A1A1A;--body:#404040;--muted:#595959;--rule:#E5E5E5;--accent:#B23A1E;--stone:#FCEBE7;--stone2:#F6D6CE;--pro:#5C4033}
+:root{--ink:#1A1A1A;--body:#404040;--muted:#595959;--rule:#E5E5E5;--accent:#B23A1E;--stone:#F7D5CC;--stone2:#EFBBAE;--pro:#5C4033}
 *{box-sizing:border-box}
 html{scroll-padding-top:16px}
 body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--ink);background:#fff;overflow-x:clip}
@@ -295,7 +295,7 @@ a{color:var(--ink)}a:hover{color:#9A3412}
 .pro[open] summary svg{transform:rotate(180deg)}
 .pro-menu{position:absolute;left:0;top:calc(100% + 6px);min-width:11rem;background:#fff;border:1px solid var(--rule);box-shadow:0 1px 3px rgba(0,0,0,.08);padding:8px 0;z-index:40}
 .pro-menu a{display:block;padding:8px 12px;font-size:14px;text-decoration:none;color:var(--ink)}
-.pro-menu a:hover{background:#FDF4F2;color:var(--ink)}
+.pro-menu a:hover{background:#FAE6E0;color:var(--ink)}
 .man{flex:none;white-space:nowrap;font-size:14px;font-weight:500;text-decoration:none;text-underline-offset:5px}
 .man:hover{text-decoration:underline}
 .man.on{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px}
@@ -489,7 +489,7 @@ a{color:var(--ink)}a:hover{color:#9A3412}
 .wlose .whead{margin-bottom:0}
 .wdone{background:var(--accent);color:#fff}
 .why .wdone .wh{color:#fff}.why .wdone .p{color:#FBE9E4}
-.wdone .btn{background:#fff;border-color:#fff;color:var(--ink)}.wdone .btn:hover{background:#FCEBE7;color:var(--ink)}
+.wdone .btn{background:#fff;border-color:#fff;color:var(--ink)}.wdone .btn:hover{background:#F7D5CC;color:var(--ink)}
 .wdone .btn-accent{background:transparent;border-color:#fff;color:#fff}.wdone .btn-accent:hover{background:rgba(255,255,255,.12);color:#fff}
 .wdone .btn:focus-visible{outline-color:#fff}
 .wdone-in{display:grid;grid-template-columns:minmax(0,1.2fr) auto;gap:32px;align-items:center;padding-top:44px;padding-bottom:44px}
@@ -549,7 +549,7 @@ a{color:var(--ink)}a:hover{color:#9A3412}
 
 /* preview password screen */
 html.jm-locked body > *:not(#jm-gate){display:none!important}
-#jm-gate{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:20px;background:#FCEBE7;font-family:Inter,system-ui,sans-serif;color:#1A1A1A}
+#jm-gate{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:20px;background:#F7D5CC;font-family:Inter,system-ui,sans-serif;color:#1A1A1A}
 .jm-gate-box{width:min(100%,380px);display:flex;flex-direction:column;gap:12px;background:#fff;border:1px solid #DDD8D0;border-radius:8px;padding:32px 28px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
 .jm-gate-box img{width:56px;height:auto;align-self:center}
 .jm-gate-name{margin:0;text-align:center;font-family:Newsreader,Georgia,serif;font-size:28px;font-weight:600;letter-spacing:-.02em}
@@ -561,5 +561,5 @@ html.jm-locked body > *:not(#jm-gate){display:none!important}
 .jm-gate-box button{height:48px;border:0;border-radius:4px;background:#1A1A1A;color:#fff;font:inherit;font-weight:500;cursor:pointer}
 .jm-gate-box button:hover{background:#333}
 
-.hband{background:#FBE3DD;border-bottom:1px solid #F0C4B8;margin-bottom:24px}
+.hband{background:#F4C4B7;border-bottom:1px solid #E3A08F;margin-bottom:24px}
 .hband .tlink{color:var(--accent);font-weight:600}
