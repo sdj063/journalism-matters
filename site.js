@@ -62,15 +62,14 @@
         <p class="st-x">${esc(s.impact)}</p>
         <p class="st-m">${esc(s.meta)}</p>${btns(s)}</div>`;
     const box = (href, title, text, cta) => `<a class="xbox" href="${esc(href)}"><h4>${title}</h4><p>${esc(text || '')}</p><span class="xbox-cta">${cta} <span class="ar">→</span></span></a>`;
-    const xcard = (s) => `<article class="xcard">
-        <div class="xcard-h"><p class="kicker">${esc(s.theme)} · ${esc(s.meta)}</p>
-        <h3 class="xcard-t"><a href="${esc(s.href)}">${esc(s.title)}</a></h3></div>
-        <a class="xcard-img" href="${esc(s.href)}" tabindex="-1" aria-hidden="true">${art(s, 'st-img')}</a>
-        <div class="xboxes">
-          ${box(s.href, 'The story', s.syn, 'Read the full story')}
-          ${box(s.href + '#impact', 'The impact', s.impact || s.imp, 'What changed')}
-          ${box(s.href + '#why', 'Why it matters', s.why, 'Why it mattered')}
-        </div></article>`;
+    const pubs = (s) => `<div class="mc-pubs">${(s.pubs || []).map((p) => p.logo ? `<img class="mc-logo" src="${esc(p.logo)}" alt="${esc(p.name)}">` : `<span class="mc-pub">${esc(p.name)}</span>`).join('')}</div>`;
+    const xcard = (s) => `<article class="mcard">
+        <div class="mc-top"><p class="kicker">${esc(s.theme)}</p>${pubs(s)}</div>
+        <a class="mc-img" href="${esc(s.href)}" tabindex="-1" aria-hidden="true">${art(s, 'st-img')}</a>
+        <h3 class="mc-t"><a href="${esc(s.href)}">${esc(s.title)}</a></h3>
+        <p class="mc-x">${esc(s.impact)}</p>
+        <p class="mc-m">${esc(s.meta.split(' · ').slice(1).join(' · '))}</p>
+        ${btns(s)}</article>`;
     const POPULAR = ['story-greenbelt.html', 'story-guptaleaks.html', 'story-poisoned.html', 'story-unfounded.html', 'story-elpais.html', 'story-bickershaw.html', 'story-pfas.html', 'story-ghana.html', 'story-civio.html'];
     const render = (mode) => {
       const feat = data.find((s) => s.featured) || data[0];

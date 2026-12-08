@@ -642,3 +642,23 @@ article h2[id]{scroll-margin-top:24px}
 .pub-logo{display:block;width:auto;max-width:220px;height:46px;object-fit:contain;object-position:right center}
 @media(min-width:1180px){.st-head > .pubs{position:absolute;top:64px;right:32px;width:240px}}
 @media(max-width:1179px){.pubs{flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:flex-end}.pubs-l{width:100%;text-align:right}}
+
+/* More impact stories: compact cards, 3-4 per row */
+.xcards{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:24px;align-items:start}
+@media(min-width:1180px){.xcards{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.mcard{display:flex;flex-direction:column;gap:10px;background:#fff;border:1px solid var(--rule);border-radius:14px;padding:14px 14px 16px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(0,0,0,.06);height:100%}
+.mc-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;min-height:28px;padding:0 4px}
+.mc-top .kicker{margin:4px 0 0;font-size:11px}
+.mc-pubs{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px;max-width:62%}
+.mc-pub{font-family:Newsreader,Georgia,serif;font-weight:600;font-size:13px;line-height:1.15;color:var(--ink);background:var(--stone);border-right:2px solid var(--accent);border-radius:3px;padding:4px 8px;text-align:right}
+.mc-logo{display:block;height:26px;width:auto;max-width:130px;object-fit:contain}
+.mc-img{display:block;border-radius:9px;overflow:hidden}
+.mc-img .st-img{display:flex;width:100%;aspect-ratio:16/10;object-fit:cover;margin:0;border:0}
+.mc-img .art svg{max-width:72px}
+.mc-t{margin:2px 4px 0;font-family:Newsreader,Georgia,serif;font-weight:600;font-size:20px;line-height:1.22}
+.mc-t a{color:var(--ink);text-decoration:none}
+.mc-t a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.mc-x{margin:0 4px;font-size:14.5px;line-height:1.5;color:var(--body);flex:1}
+.mc-m{margin:0 4px;font-size:12.5px;color:var(--muted)}
+.mcard .st-btns{margin:4px 4px 0;gap:6px}
+.mcard .sbtn{font-size:12px;padding:6px 10px}
