@@ -713,3 +713,8 @@ article h2[id]{scroll-margin-top:24px}
 .fc-logo .mc-pubs{justify-content:flex-start;max-width:none}
 .fc-logo .mc-logo{height:44px;max-width:220px;object-position:left center}
 .fc-logo .mc-pub{font-size:16px;padding:6px 10px}
+
+.mc-logo-row{padding:4px 4px 0}
+.mc-logo-row .mc-pubs{justify-content:flex-start;max-width:none;gap:6px}
+.mc-logo-row .mc-pub{font-size:15px;padding:5px 10px;border-right:0;border-left:3px solid var(--accent);text-align:left}
+.mc-logo-row .mc-logo{height:38px;max-width:200px;object-position:left center}
