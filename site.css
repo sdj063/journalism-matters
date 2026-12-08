@@ -589,3 +589,7 @@ html.jm-locked body > *:not(#jm-gate){display:none!important}
 
 
 .jm-lbl{position:absolute;left:0;top:0;visibility:hidden;pointer-events:auto;background:transparent;cursor:pointer}
+
+/* Story pages: line the title block up with the page's left edge */
+article > div:first-child{max-width:1240px!important}
+article > div:first-child > *{max-width:880px}
