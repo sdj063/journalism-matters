@@ -48,6 +48,19 @@
   const data = window.JM_STORIES;
   if (feedEl && data) {
     const esc = (v) => String(v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const btns = (s) => `<div class="st-btns"><a class="sbtn" href="${esc(s.href)}#story">The story</a><a class="sbtn" href="${esc(s.href)}#impact">The impact</a><a class="sbtn" href="${esc(s.href)}#why">Why it matters</a></div>`;
+    const lead = (s) => `<div class="st st-lead">
+        <a class="st-imgl" href="${esc(s.href)}" tabindex="-1" aria-hidden="true">${art(s, 'st-img')}</a>
+        <p class="kicker">Featured · ${esc(s.theme)}</p>
+        <h2 class="st-t"><a href="${esc(s.href)}">${esc(s.title)}</a></h2>
+        <p class="st-x"><strong>What changed:</strong> ${esc(s.impact)}</p>
+        <p class="st-m">${esc(s.meta)}</p>${btns(s)}</div>`;
+    const side = (s, kick) => `<div class="st st-side">
+        <a class="st-imgl" href="${esc(s.href)}" tabindex="-1" aria-hidden="true">${art(s, 'st-img')}</a>
+        <p class="kicker">${kick || ''}${esc(s.theme)}</p>
+        <h3 class="st-t"><a href="${esc(s.href)}">${esc(s.title)}</a></h3>
+        <p class="st-x">${esc(s.impact)}</p>
+        <p class="st-m">${esc(s.meta)}</p>${btns(s)}</div>`;
     const box = (href, title, text, cta) => `<a class="xbox" href="${esc(href)}"><h4>${title}</h4><p>${esc(text || '')}</p><span class="xbox-cta">${cta} <span class="ar">→</span></span></a>`;
     const xcard = (s) => `<article class="xcard">
         <div class="xcard-h"><p class="kicker">${esc(s.theme)} · ${esc(s.meta)}</p>
@@ -58,12 +71,16 @@
           ${box(s.href + '#impact', 'The impact', s.impact || s.imp, 'What changed')}
           ${box(s.href + '#why', 'Why it matters', s.why, 'Why it mattered')}
         </div></article>`;
-    const POPULAR = ['story-potsdam.html', 'story-greenbelt.html', 'story-guptaleaks.html', 'story-poisoned.html', 'story-unfounded.html', 'story-elpais.html', 'story-bickershaw.html', 'story-pfas.html', 'story-ghana.html', 'story-civio.html', 'story-towing.html'];
+    const POPULAR = ['story-greenbelt.html', 'story-guptaleaks.html', 'story-poisoned.html', 'story-unfounded.html', 'story-elpais.html', 'story-bickershaw.html', 'story-pfas.html', 'story-ghana.html', 'story-civio.html'];
     const render = (mode) => {
       const feat = data.find((s) => s.featured) || data[0];
-      let list = [feat, ...data.filter((s) => s !== feat)];
-      if (mode === 'popular') list = [...data].sort((a, b) => POPULAR.indexOf(a.href) - POPULAR.indexOf(b.href));
-      document.getElementById('xcards').innerHTML = list.map(xcard).join('');
+      const top = data.find((s) => s.href === 'story-towing.html');
+      let rest = data.filter((s) => s !== feat && s !== top);
+      if (mode === 'popular') rest = [...rest].sort((a, b) => POPULAR.indexOf(a.href) - POPULAR.indexOf(b.href));
+      document.getElementById('feed').innerHTML = lead(feat) + `<div class="side-stories">${rest.slice(0, 2).map((s) => side(s)).join('')}</div>`;
+      const trEl = document.getElementById('topright');
+      if (trEl && top) trEl.innerHTML = side(top, 'Pulitzer Prize 2026 · ');
+      document.getElementById('xcards').innerHTML = rest.slice(2).map(xcard).join('');
       for (const b of document.querySelectorAll('.feed button')) b.setAttribute('aria-pressed', String(b.dataset.feed === mode));
     };
     for (const b of document.querySelectorAll('.feed button')) b.addEventListener('click', () => render(b.dataset.feed));
