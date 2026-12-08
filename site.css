@@ -633,3 +633,11 @@ article h2[id]{scroll-margin-top:24px}
 .home-grid .stories-grid{align-items:start}
 .st-side .st-btns{gap:6px}
 .st-side .sbtn{font-size:12px;padding:6px 10px}
+
+/* Story pages: publication name plates beside the standfirst */
+article > div:first-child > .sf-row{max-width:none;display:grid;grid-template-columns:minmax(0,880px) minmax(180px,260px);gap:40px;align-items:start;justify-content:space-between}
+.pubs{display:flex;flex-direction:column;gap:10px;border-left:1px solid var(--rule);padding-left:24px}
+.pubs-l{margin:0 0 2px;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.pub{display:block;font-family:Newsreader,Georgia,serif;font-weight:600;font-size:21px;line-height:1.2;color:var(--ink);background:var(--stone);border-left:3px solid var(--accent);border-radius:4px;padding:10px 14px}
+.pub-logo{display:block;max-width:200px;max-height:48px;object-fit:contain}
+@media(max-width:1023px){article > div:first-child > .sf-row{grid-template-columns:minmax(0,1fr);gap:20px}.pubs{border-left:0;padding-left:0;flex-direction:row;flex-wrap:wrap;align-items:center}.pubs-l{width:100%}.pub{font-size:18px}}
