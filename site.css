@@ -566,3 +566,10 @@ html.jm-locked body > *:not(#jm-gate){display:none!important}
 .hband{background:#FCEFE7;border-top:1px solid #F3DACD;border-bottom:1px solid #F3DACD;margin-bottom:24px}
 .hband .tlink{color:var(--accent);font-weight:600}
 .hintro-h::after{content:"";display:block;height:3px;width:44px;background:var(--accent);margin-top:12px;border-radius:2px}
+
+.hboxes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;padding-top:32px;padding-bottom:32px}
+.hbox{display:flex;flex-direction:column;background:#FCEFE7;border:1px solid #F3DACD;border-top:3px solid var(--accent);border-radius:4px;padding:26px 26px 22px}
+.hbox h2{margin:0 0 12px;font-family:Newsreader,Georgia,serif;font-weight:400;font-size:28px;line-height:1.15;letter-spacing:-.01em;color:var(--ink)}
+.hbox p{margin:0 0 18px;font-size:16.5px;line-height:1.6;color:var(--body);flex:1}
+.hbox .tlink{align-self:flex-start;font-size:15px;color:var(--accent);font-weight:600}
+@media(max-width:899px){.hboxes{grid-template-columns:minmax(0,1fr);gap:16px;padding-top:24px}}
