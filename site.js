@@ -85,3 +85,40 @@
     render('latest');
   }
 }
+
+/* What we do: entrance animation */
+(() => {
+  const sec = document.querySelector('.hintro');
+  if (!sec || !window.matchMedia || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const p = sec.querySelector('.hintro-p');
+  let i = 0;
+  const split = (node) => {
+    for (const n of [...node.childNodes]) {
+      if (n.nodeType === 3) {
+        const frag = document.createDocumentFragment();
+        for (const part of n.textContent.split(/(\s+)/)) {
+          if (!part) continue;
+          if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); continue; }
+          const w = document.createElement('span');
+          w.className = 'hw'; w.style.setProperty('--i', i++); w.textContent = part;
+          frag.appendChild(w);
+        }
+        n.replaceWith(frag);
+      } else if (n.nodeType === 1 && n.tagName !== 'A') split(n);
+    }
+  };
+  split(p);
+  const wordsEnd = 0.35 + i * 0.026 + 0.4;
+  sec.querySelectorAll('mark.hl').forEach((m, k) => m.style.setProperty('--d', (wordsEnd + k * 0.35).toFixed(2) + 's'));
+  const link = sec.querySelector('.hlink');
+  if (link) {
+    link.style.setProperty('--ld', (wordsEnd + 0.9).toFixed(2) + 's');
+    link.innerHTML = link.innerHTML.replace('→', '<span class="ar">→</span>');
+  }
+  sec.classList.add('anim');
+  const html = document.documentElement;
+  const start = () => requestAnimationFrame(() => requestAnimationFrame(() => sec.classList.add('go')));
+  if (!html.classList.contains('jm-locked')) return start();
+  const mo = new MutationObserver(() => { if (!html.classList.contains('jm-locked')) { mo.disconnect(); start(); } });
+  mo.observe(html, { attributes: true, attributeFilter: ['class'] });
+})();
