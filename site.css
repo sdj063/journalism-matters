@@ -574,7 +574,7 @@ html.jm-locked body > *:not(#jm-gate){display:none!important}
 .hbox .tlink{align-self:flex-start;font-size:15px;color:var(--accent);font-weight:600}
 @media(max-width:899px){.hboxes{grid-template-columns:minmax(0,1fr);gap:16px;padding-top:24px}}
 
-.hcards-band{background:var(--accent);margin-bottom:24px}
+.hcards-band{background:#fff;margin-bottom:8px}
 .hcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;padding-top:36px;padding-bottom:36px}
 .hcard{display:flex;flex-direction:column;background:#fff;border-radius:14px;padding:28px 28px 24px;text-decoration:none;color:var(--ink);box-shadow:0 1px 2px rgba(60,30,20,.06),0 8px 24px rgba(60,30,20,.08);transition:transform .2s ease,box-shadow .2s ease}
 .hcard:hover,.hcard:focus-visible{transform:translateY(-4px);box-shadow:0 2px 4px rgba(60,30,20,.08),0 16px 36px rgba(60,30,20,.14)}
@@ -587,4 +587,3 @@ html.jm-locked body > *:not(#jm-gate){display:none!important}
 @media(max-width:899px){.hcards{grid-template-columns:minmax(0,1fr);gap:16px;padding-top:24px;padding-bottom:24px}}
 @media (prefers-reduced-motion:reduce){.hcard,.hcard-cta .ar{transition:none}}
 
-.hcards-band .hcard{box-shadow:0 2px 6px rgba(40,10,0,.18),0 12px 28px rgba(40,10,0,.22)}
