@@ -44,41 +44,26 @@
     if (real || !ICON[s.href]) return `<img class="${cls}" src="${s.img}" alt="${s.alt}">`;
     return `<span class="${cls} art" role="img" aria-label="Illustration: ${s.theme}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[s.href]}</svg></span>`;
   };
-  const feedEl = document.getElementById('feed');
+  const feedEl = document.getElementById('xcards');
   const data = window.JM_STORIES;
   if (feedEl && data) {
     const esc = (v) => String(v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-    const lead = (s) => `<a class="st st-lead" href="${esc(s.href)}">
-        ${art(s, 'st-img')}
-        <p class="kicker">Featured · ${esc(s.theme)}</p>
-        <h2 class="st-t">${esc(s.title)}</h2>
-        <p class="st-x"><strong>What changed:</strong> ${esc(s.impact)}</p>
-        <p class="st-m">${esc(s.meta)}</p></a>`;
-    const side = (s) => `<a class="st st-side" href="${esc(s.href)}">
-        ${art(s, 'st-img')}
-        <p class="kicker">${esc(s.theme)}</p>
-        <h3 class="st-t">${esc(s.title)}</h3>
-        <p class="st-x">${esc(s.impact)}</p>
-        <p class="st-m">${esc(s.meta)}</p></a>`;
-    const card = (s) => `<a class="scard" href="${esc(s.href)}">
-        ${art(s, 'st-img')}
-        <div class="scard-b"><p class="kicker">${esc(s.theme)}</p>
-        <h3 class="st-t">${esc(s.title)}</h3>
-        <p class="st-x"><strong>What changed:</strong> ${esc(s.impact)}</p>
-        <p class="st-m">${esc(s.meta)}</p>
-        <span class="tlink">Read the story →</span></div></a>`;
-    const POPULAR = ['story-greenbelt.html', 'story-guptaleaks.html', 'story-poisoned.html', 'story-unfounded.html', 'story-elpais.html', 'story-bickershaw.html', 'story-pfas.html', 'story-ghana.html', 'story-civio.html'];
+    const box = (href, title, text, cta) => `<a class="xbox" href="${esc(href)}"><h4>${title}</h4><p>${esc(text || '')}</p><span class="xbox-cta">${cta} <span class="ar">→</span></span></a>`;
+    const xcard = (s) => `<article class="xcard">
+        <div class="xcard-h"><p class="kicker">${esc(s.theme)} · ${esc(s.meta)}</p>
+        <h3 class="xcard-t"><a href="${esc(s.href)}">${esc(s.title)}</a></h3></div>
+        <a class="xcard-img" href="${esc(s.href)}" tabindex="-1" aria-hidden="true">${art(s, 'st-img')}</a>
+        <div class="xboxes">
+          ${box(s.href, 'The story', s.syn, 'Read the full story')}
+          ${box(s.href + '#impact', 'The impact', s.impact || s.imp, 'What changed')}
+          ${box(s.href + '#why', 'Why it matters', s.why, 'Why it mattered')}
+        </div></article>`;
+    const POPULAR = ['story-potsdam.html', 'story-greenbelt.html', 'story-guptaleaks.html', 'story-poisoned.html', 'story-unfounded.html', 'story-elpais.html', 'story-bickershaw.html', 'story-pfas.html', 'story-ghana.html', 'story-civio.html', 'story-towing.html'];
     const render = (mode) => {
       const feat = data.find((s) => s.featured) || data[0];
-      const TOP = 'story-towing.html';
-      const top = data.find((s) => s.href === TOP);
-      let rest = data.filter((s) => s !== feat && s !== top);
-      if (mode === 'popular') rest = [...rest].sort((a, b) => POPULAR.indexOf(a.href) - POPULAR.indexOf(b.href));
-      feedEl.innerHTML = lead(feat) + `<div class="side-stories">${rest.slice(0, 2).map(side).join('')}</div>`;
-      const trEl = document.getElementById('topright');
-      if (trEl && top) trEl.innerHTML = side(top).replace('<p class="kicker">', '<p class="kicker">Pulitzer Prize 2026 · ');
-      const moreEl = document.getElementById('more');
-      if (moreEl) moreEl.innerHTML = rest.slice(2).map(card).join('');
+      let list = [feat, ...data.filter((s) => s !== feat)];
+      if (mode === 'popular') list = [...data].sort((a, b) => POPULAR.indexOf(a.href) - POPULAR.indexOf(b.href));
+      document.getElementById('xcards').innerHTML = list.map(xcard).join('');
       for (const b of document.querySelectorAll('.feed button')) b.setAttribute('aria-pressed', String(b.dataset.feed === mode));
     };
     for (const b of document.querySelectorAll('.feed button')) b.addEventListener('click', () => render(b.dataset.feed));
