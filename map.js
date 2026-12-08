@@ -78,6 +78,15 @@
     else { el.type = 'button'; el.setAttribute('aria-label', 'Show on globe: ' + s.title); el.title = s.title; el.addEventListener('click', () => { st.focus = s.id; render(); }); }
     pinLayer.appendChild(el); pinEls[s.id] = el;
   }
+  // Invisible link over each story's part of the white label, so the label opens the story too
+  const lblEls = {};
+  for (const s of ALL) {
+    if (!s.page) continue;
+    const el = document.createElement('a');
+    el.className = 'jm-lbl'; el.href = s.page; el.tabIndex = -1;
+    el.setAttribute('aria-hidden', 'true'); el.title = s.title;
+    pinLayer.appendChild(el); lblEls[s.id] = el;
+  }
 
   function chips(host, names, key, other) {
     host.innerHTML = names.map((n) => {
@@ -227,6 +236,7 @@
     ctx.font = '600 ' + fs + 'px Inter, system-ui, sans-serif'; ctx.textBaseline = 'middle';
     const list = filtered(), groups = {}, order = [], r0 = Math.max(5, Math.min(9, R0 / 70));
     for (const k in pinEls) pinEls[k].style.visibility = 'hidden';
+    for (const k in lblEls) lblEls[k].style.visibility = 'hidden';
     for (const s of list) {
       const lm = s.lon * D - l0, ph = s.lat * D;
       const cc = sp0 * Math.sin(ph) + cp0 * Math.cos(ph) * Math.cos(lm); if (cc <= 0) continue;
@@ -243,7 +253,7 @@
       if (el && cc > 0.15) { el.style.transform = `translate(${mx.toFixed(1)}px,${my.toFixed(1)}px)`; el.style.visibility = 'visible'; }
       let G = groups[s.label];
       if (!G) { G = groups[s.label] = { name: s.label, side: s.side, subs: [], minx: mx, maxx: mx, y: my, a }; order.push(G); }
-      G.subs.push(s.short || s.outlet); G.minx = Math.min(G.minx, mx); G.maxx = Math.max(G.maxx, mx); G.a = Math.max(G.a, a);
+      G.subs.push(s.short || s.outlet); (G.ids = G.ids || []).push(s.id); G.minx = Math.min(G.minx, mx); G.maxx = Math.max(G.maxx, mx); G.a = Math.max(G.a, a);
     }
     for (const Gr of order) {
       const label = Gr.name + ' · ' + Gr.subs.join(' · '), tw = ctx.measureText(label).width;
@@ -251,6 +261,17 @@
       if (lx < 8) lx = Gr.maxx + r0 + 10; else if (lx + tw > w - 8) lx = Gr.minx - r0 - 10 - tw;
       ctx.globalAlpha = Gr.a * 0.92; ctx.fillStyle = '#FFFFFF'; ctx.fillRect(lx - 6, Gr.y - fs * 0.9 - 2, tw + 12, fs * 1.8 + 4);
       ctx.globalAlpha = Gr.a; ctx.fillStyle = '#1A1A1A'; ctx.fillText(label, lx, Gr.y);
+      if (Gr.a > 0.3) {
+        const top = Gr.y - fs * 0.9 - 2, hgt = fs * 1.8 + 4;
+        let x0 = lx - 6;
+        Gr.ids.forEach((id, k) => {
+          const seg = (k === 0 ? Gr.name + ' · ' : ' · ') + Gr.subs[k];
+          const sw = ctx.measureText(seg).width + (k === 0 ? 6 : 0) + (k === Gr.ids.length - 1 ? 6 : 0);
+          const el = lblEls[id];
+          if (el) { el.style.transform = `translate(${x0.toFixed(1)}px,${top.toFixed(1)}px)`; el.style.width = sw.toFixed(1) + 'px'; el.style.height = hgt.toFixed(1) + 'px'; el.style.visibility = 'visible'; }
+          x0 += sw;
+        });
+      }
     }
     ctx.globalAlpha = 1;
   }
