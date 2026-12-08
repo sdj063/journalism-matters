@@ -330,6 +330,12 @@ a{color:var(--ink)}a:hover{color:#9A3412}
 @media(max-width:639px){.h1{font-size:40px}.h2{font-size:30px}.lede{font-size:19px}}
 
 /* home */
+.hintro{display:grid;grid-template-columns:minmax(0,22rem) minmax(0,1fr) auto;gap:16px 40px;align-items:baseline;padding-top:36px;padding-bottom:28px}
+.hintro-h{margin:0;font-family:Newsreader,Georgia,serif;font-weight:400;font-size:34px;line-height:1.1;letter-spacing:-.015em}
+.hintro-p{margin:0;font-size:18px;line-height:1.6;color:var(--body);max-width:52rem}
+.hintro .tlink{white-space:nowrap;font-size:15px}
+@media(max-width:1023px){.hintro{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:639px){.hintro{padding-top:24px}.hintro-h{font-size:28px}.hintro-p{font-size:17px}}
 .feed{display:flex;align-items:baseline;gap:16px;border-bottom:1px solid var(--rule);padding-bottom:12px;margin-bottom:24px}
 .feed button{margin:0;padding:0;background:none;border:0;font:inherit;font-size:15px;font-weight:600;color:var(--muted);cursor:pointer;min-height:32px}
 .feed button:hover{color:var(--ink)}
