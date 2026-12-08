@@ -49,19 +49,25 @@
   if (feedEl && data) {
     const esc = (v) => String(v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     const pubs = (s) => `<div class="mc-pubs">${(s.pubs || []).map((p) => p.logo ? `<img class="mc-logo" src="${esc(p.logo)}" alt="${esc(p.name)}">` : `<span class="mc-pub">${esc(p.name)}</span>`).join('')}</div>`;
-    const btns = (s) => `<div class="st-btns"><a class="sbtn" href="${esc(s.href)}#story">The story</a><a class="sbtn" href="${esc(s.href)}#impact">The impact</a><a class="sbtn" href="${esc(s.href)}#why">Why it matters</a></div>`;
-    const lead = (s) => `<div class="st st-lead">
-        <a class="st-imgl" href="${esc(s.href)}" tabindex="-1" aria-hidden="true">${art(s, 'st-img')}</a>
-        <div class="st-krow"><p class="kicker">Featured · ${esc(s.theme)}</p>${pubs(s)}</div>
-        <h2 class="st-t"><a href="${esc(s.href)}">${esc(s.title)}</a></h2>
-        <p class="st-x"><strong>What changed:</strong> ${esc(s.impact)}</p>
-        <p class="st-m">${esc(s.meta)}</p>${btns(s)}</div>`;
-    const side = (s, kick) => `<div class="st st-side">
-        <a class="st-imgl" href="${esc(s.href)}" tabindex="-1" aria-hidden="true">${art(s, 'st-img')}</a>
-        <p class="kicker">${kick || ''}${esc(s.theme)}</p>
-        <h3 class="st-t"><a href="${esc(s.href)}">${esc(s.title)}</a></h3>
-        <p class="st-x">${esc(s.impact)}</p>
-        <p class="st-m">${esc(s.meta)}</p>${btns(s)}</div>`;
+    const btns = (s) => `<div class="st-btns"><a class="sbtn" href="${esc(s.href)}#story">Story</a><a class="sbtn" href="${esc(s.href)}#impact">Impact</a><a class="sbtn" href="${esc(s.href)}#why">Why it matters</a></div>`;
+    const lead = (s) => `<article class="fcard">
+        <a class="fc-img" href="${esc(s.href)}" tabindex="-1" aria-hidden="true">${art(s, 'st-img')}</a>
+        <div class="fc-body">
+          <div class="st-krow"><p class="kicker">Featured · ${esc(s.theme)}</p>${pubs(s)}</div>
+          <h2 class="fc-t"><a href="${esc(s.href)}">${esc(s.title)}</a></h2>
+          <p class="fc-x"><strong>What changed:</strong> ${esc(s.impact)}</p>
+          <p class="fc-m">${esc(s.meta)}</p>
+          ${btns(s)}
+        </div></article>`;
+    const side = (s, kick) => `<article class="tcard">
+        <a class="tc-img" href="${esc(s.href)}" tabindex="-1" aria-hidden="true">${art(s, 'st-img')}</a>
+        <div class="tc-body">
+          <p class="kicker">${kick || ''}${esc(s.theme)}</p>
+          <h3 class="tc-t"><a href="${esc(s.href)}">${esc(s.title)}</a></h3>
+          <p class="tc-x">${esc(s.impact)}</p>
+          <p class="tc-m">${esc(s.meta)}</p>
+          ${btns(s)}
+        </div></article>`;
     const box = (href, title, text, cta) => `<a class="xbox" href="${esc(href)}"><h4>${title}</h4><p>${esc(text || '')}</p><span class="xbox-cta">${cta} <span class="ar">→</span></span></a>`;
     const xcard = (s) => `<article class="mcard">
         <div class="mc-top"><p class="kicker">${esc(s.theme)}</p>${pubs(s)}</div>
@@ -76,9 +82,8 @@
       const top = data.find((s) => s.href === 'story-towing.html');
       let rest = data.filter((s) => s !== feat && s !== top);
       if (mode === 'popular') rest = [...rest].sort((a, b) => POPULAR.indexOf(a.href) - POPULAR.indexOf(b.href));
-      document.getElementById('feed').innerHTML = lead(feat) + `<div class="side-stories">${rest.slice(0, 2).map((s) => side(s)).join('')}</div>`;
-      const trEl = document.getElementById('topright');
-      if (trEl && top) trEl.innerHTML = side(top, 'Pulitzer Prize 2026 · ');
+      const trio = [...(top ? [side(top, 'Pulitzer Prize 2026 · ')] : []), ...rest.slice(0, 2).map((s) => side(s))];
+      document.getElementById('feed').innerHTML = lead(feat) + `<div class="trio">${trio.join('')}</div>`;
       document.getElementById('xcards').innerHTML = rest.slice(2).map(xcard).join('');
       for (const b of document.querySelectorAll('.feed button')) b.setAttribute('aria-pressed', String(b.dataset.feed === mode));
     };
