@@ -616,3 +616,20 @@ article > div:first-child > *{max-width:880px}
 article h2[id]{scroll-margin-top:24px}
 @media(max-width:899px){.xboxes{grid-template-columns:minmax(0,1fr)}.xcard{padding:20px}.xcard-t{font-size:26px}.xcard-img .st-img{aspect-ratio:16/9}}
 @media (prefers-reduced-motion:reduce){.xbox,.xbox-cta .ar{transition:none}}
+
+/* Latest / Most popular: stories as cards with section buttons */
+.home-grid .st{background:#fff;border:1px solid var(--rule);border-radius:14px;padding:14px 14px 18px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(0,0,0,.06)}
+.home-grid .st > *:not(.st-imgl){padding-left:6px;padding-right:6px}
+.home-grid .st-imgl{display:block;border-radius:9px;overflow:hidden}
+.home-grid .st-t a{color:var(--ink);text-decoration:none}
+.home-grid .st-t a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.home-grid .st:hover .st-t{text-decoration:none}
+.home-grid .side-stories{gap:24px}
+.topright{border-left:0!important;border-top:0!important;padding-left:0!important}
+.st-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.sbtn{display:inline-flex;align-items:center;font-size:13px;font-weight:600;color:var(--ink);text-decoration:none;background:var(--stone);border:1px solid var(--rule);border-radius:999px;padding:7px 13px;transition:background .15s,color .15s,border-color .15s}
+.sbtn:hover,.sbtn:focus-visible{background:var(--accent);border-color:var(--accent);color:#fff}
+.sbtn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.home-grid .stories-grid{align-items:start}
+.st-side .st-btns{gap:6px}
+.st-side .sbtn{font-size:12px;padding:6px 10px}
