@@ -573,3 +573,18 @@ html.jm-locked body > *:not(#jm-gate){display:none!important}
 .hbox p{margin:0 0 18px;font-size:16.5px;line-height:1.6;color:var(--body);flex:1}
 .hbox .tlink{align-self:flex-start;font-size:15px;color:var(--accent);font-weight:600}
 @media(max-width:899px){.hboxes{grid-template-columns:minmax(0,1fr);gap:16px;padding-top:24px}}
+
+.hcards-band{background:#FCEFE7;border-bottom:1px solid #F3DACD;margin-bottom:24px}
+.hcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;padding-top:36px;padding-bottom:36px}
+.hcard{display:flex;flex-direction:column;background:#fff;border-radius:14px;padding:28px 28px 24px;text-decoration:none;color:var(--ink);box-shadow:0 1px 2px rgba(60,30,20,.06),0 8px 24px rgba(60,30,20,.08);transition:transform .2s ease,box-shadow .2s ease}
+.hcard:hover,.hcard:focus-visible{transform:translateY(-4px);box-shadow:0 2px 4px rgba(60,30,20,.08),0 16px 36px rgba(60,30,20,.14)}
+.hcard:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.hcard-ic{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:#FCEFE7;color:var(--accent);margin-bottom:18px}
+.hcard-ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.hcard h2{margin:0 0 10px;font-family:Newsreader,Georgia,serif;font-weight:400;font-size:27px;line-height:1.15;letter-spacing:-.01em}
+.hcard p{margin:0 0 20px;font-size:16px;line-height:1.6;color:var(--body);flex:1}
+.hcard-cta{font-size:15px;font-weight:600;color:var(--accent)}
+.hcard-cta .ar{display:inline-block;transition:transform .2s ease}
+.hcard:hover .hcard-cta .ar{transform:translateX(4px)}
+@media(max-width:899px){.hcards{grid-template-columns:minmax(0,1fr);gap:16px;padding-top:24px;padding-bottom:24px}}
+@media (prefers-reduced-motion:reduce){.hcard,.hcard-cta .ar{transition:none}}
