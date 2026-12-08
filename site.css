@@ -587,3 +587,5 @@ html.jm-locked body > *:not(#jm-gate){display:none!important}
 @media(max-width:899px){.hcards{grid-template-columns:minmax(0,1fr);gap:16px;padding-top:24px;padding-bottom:24px}}
 @media (prefers-reduced-motion:reduce){.hcard,.hcard-cta .ar{transition:none}}
 
+
+.jm-lbl{position:absolute;left:0;top:0;visibility:hidden;pointer-events:auto;background:transparent;cursor:pointer}
