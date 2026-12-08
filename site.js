@@ -53,7 +53,7 @@
     const lead = (s) => `<article class="fcard">
         <a class="fc-img" href="${esc(s.href)}" tabindex="-1" aria-hidden="true">${art(s, 'st-img')}</a>
         <div class="fc-body">
-          <div class="st-krow"><p class="kicker">Featured · ${esc(s.theme)}</p>${pubs(s)}</div>
+          <div class="fc-logo">${pubs(s)}</div>
           <h2 class="fc-t"><a href="${esc(s.href)}">${esc(s.title)}</a></h2>
           <p class="fc-x"><strong>What changed:</strong> ${esc(s.impact)}</p>
           <p class="fc-m">${esc(s.meta)}</p>
@@ -62,7 +62,6 @@
     const side = (s, kick) => `<article class="tcard">
         <a class="tc-img" href="${esc(s.href)}" tabindex="-1" aria-hidden="true">${art(s, 'st-img')}</a>
         <div class="tc-body">
-          <p class="kicker">${kick || ''}${esc(s.theme)}</p>
           <h3 class="tc-t"><a href="${esc(s.href)}">${esc(s.title)}</a></h3>
           <p class="tc-x">${esc(s.impact)}</p>
           <p class="tc-m">${esc(s.meta)}</p>
