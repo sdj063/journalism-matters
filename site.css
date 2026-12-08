@@ -563,26 +563,6 @@ html.jm-locked body > *:not(#jm-gate){display:none!important}
 .jm-gate-box button{height:48px;border:0;border-radius:4px;background:#1A1A1A;color:#fff;font:inherit;font-weight:500;cursor:pointer}
 .jm-gate-box button:hover{background:#333}
 
-.hband{background:#FFFFFF;border-bottom:1px solid var(--rule);margin-bottom:24px}
+.hband{background:#FCEFE7;border-top:1px solid #F3DACD;border-bottom:1px solid #F3DACD;margin-bottom:24px}
 .hband .tlink{color:var(--accent);font-weight:600}
-
-/* What we do: entrance animation */
-.hintro mark.hl{color:inherit;background:linear-gradient(transparent 52%,rgba(178,58,30,.26) 52%,rgba(178,58,30,.26) 94%,transparent 92%) no-repeat 0 0/100% 100%;padding:0 .08em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .hintro-h::after{content:"";display:block;height:3px;width:44px;background:var(--accent);margin-top:12px;border-radius:2px}
-.hintro.anim .hintro-h{opacity:0;transform:translateY(14px)}
-.hintro.anim .hintro-h::after{width:0}
-.hintro.anim .hw{display:inline-block;opacity:0;transform:translateY(.45em);filter:blur(3px)}
-.hintro.anim mark.hl{background-size:0% 100%}
-.hintro.anim .hlink{opacity:0;transform:translateY(8px)}
-.hintro.go .hintro-h{animation:jmUp .8s cubic-bezier(.2,.75,.2,1) forwards}
-.hintro.go .hintro-h::after{animation:jmLine .7s .45s cubic-bezier(.6,0,.2,1) forwards}
-.hintro.go .hw{animation:jmWord .55s cubic-bezier(.2,.75,.2,1) forwards;animation-delay:calc(.35s + var(--i)*26ms)}
-.hintro.go mark.hl{animation:jmHl .9s cubic-bezier(.6,0,.2,1) forwards;animation-delay:var(--d,1.6s)}
-.hintro.go .hlink{animation:jmUp .6s cubic-bezier(.2,.75,.2,1) forwards;animation-delay:var(--ld,2.4s)}
-.hintro.go .hlink .ar{display:inline-block;animation:jmNudge .9s ease-in-out 2;animation-delay:calc(var(--ld,2.4s) + .5s)}
-@keyframes jmUp{to{opacity:1;transform:none}}
-@keyframes jmLine{to{width:44px}}
-@keyframes jmWord{to{opacity:1;transform:none;filter:none}}
-@keyframes jmHl{to{background-size:100% 100%}}
-@keyframes jmNudge{0%,100%{transform:none}50%{transform:translateX(5px)}}
-@media (prefers-reduced-motion:reduce){.hintro.anim *{animation:none!important;opacity:1!important;transform:none!important;filter:none!important}}
