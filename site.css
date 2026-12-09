@@ -762,3 +762,4 @@ article section.jm-focus > *:nth-child(n+4){animation-delay:.32s}
 .tc-img,.mc-img{position:relative}
 .watch{position:absolute;left:12px;bottom:12px;display:inline-flex;align-items:center;gap:6px;background:rgba(0,0,0,.78);color:#fff;font-size:12px;font-weight:600;padding:6px 10px 6px 8px;border-radius:999px}
 .watch svg{width:14px;height:14px;fill:#fff}
+.ph-credit{margin:8px 0 0;font-size:12.5px;color:var(--muted)}
