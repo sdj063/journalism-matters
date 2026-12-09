@@ -87,7 +87,9 @@
       for (const b of document.querySelectorAll('.feed button')) b.setAttribute('aria-pressed', String(b.dataset.feed === mode));
     };
     for (const b of document.querySelectorAll('.feed button')) b.addEventListener('click', () => render(b.dataset.feed));
-    render('latest');
+    const scope = feedEl.dataset.scope;
+    if (scope) feedEl.innerHTML = data.filter((s) => s.scope === scope).map(xcard).join('');
+    else render('latest');
   }
 }
 
