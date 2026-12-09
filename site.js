@@ -36,10 +36,12 @@
     'story-greenbelt.html': '<path d="M10 10v.2A3 3 0 0 1 8.9 16H5a3 3 0 0 1-1-5.8V10a3 3 0 0 1 6 0z"/><path d="M7 16v6"/><path d="M13 19v3"/><path d="M12 19h8.3a1 1 0 0 0 .7-1.7L18 14h.3a1 1 0 0 0 .7-1.7L16 9h.2a1 1 0 0 0 .8-1.7L13 3l-1.4 1.5"/>',
     'story-poisoned.html': '<path d="M2 20V9l5 3V9l5 3V9l5 3V4h4v16z"/><path d="M2 20h20"/><path d="M7 16h1M12 16h1M17 16h1"/><path d="M18 4V2"/>',
     'story-unfounded.html': '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h4"/><path d="M14 2v6h6"/><path d="M20 8v3"/><circle cx="16.5" cy="17.5" r="3.5"/><path d="m21 22-2-2"/>',
+    'story-phages.html': '<path d="M12 2l4 2.3v4.4L12 11 8 8.7V4.3z"/><path d="M11 11h2v7h-2z"/><path d="M9 18h6"/><path d="M10 18l-3 3M14 18l3 3M12 18v4"/>',
     'story-towing.html': '<path d="M2 17V9h7l3 4h4v4"/><circle cx="6" cy="17" r="2"/><circle cx="17" cy="17" r="2"/><path d="M8 17h7"/><path d="M16 13V6l5-3"/><path d="M21 3v4a2 2 0 1 1-2 2"/>',
     'story-guptaleaks.html': '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="m2 7 10 7 10-7"/><path d="M17 2l1 2M20 3l-1.5 1.5"/>',
   };
-  const art = (s, cls) => {
+  const watch = (s) => s.video ? '<span class="watch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Watch · English subtitles</span>' : '';
+    const art = (s, cls) => {
     const real = s.img && s.img.indexOf('story-a.jpg') < 0 && s.img.indexOf('story-b.jpg') < 0;
     if (real || !ICON[s.href]) return `<img class="${cls}" src="${s.img}" alt="${s.alt}">`;
     return `<span class="${cls} art" role="img" aria-label="Illustration: ${s.theme}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[s.href]}</svg></span>`;
@@ -60,7 +62,7 @@
           ${btns(s)}
         </div></article>`;
     const side = (s, kick) => `<article class="tcard">
-        <a class="tc-img" href="${esc(s.href)}" tabindex="-1" aria-hidden="true">${art(s, 'st-img')}</a>
+        <a class="tc-img" href="${esc(s.href)}" tabindex="-1" aria-hidden="true">${art(s, 'st-img')}${watch(s)}</a>
         <div class="tc-body">
           <h3 class="tc-t"><a href="${esc(s.href)}">${esc(s.title)}</a></h3>
           <p class="tc-x">${esc(s.impact)}</p>
@@ -69,7 +71,7 @@
         </div></article>`;
     const box = (href, title, text, cta) => `<a class="xbox" href="${esc(href)}"><h4>${title}</h4><p>${esc(text || '')}</p><span class="xbox-cta">${cta} <span class="ar">→</span></span></a>`;
     const xcard = (s) => `<article class="mcard">
-        <a class="mc-img" href="${esc(s.href)}" tabindex="-1" aria-hidden="true">${art(s, 'st-img')}</a>
+        <a class="mc-img" href="${esc(s.href)}" tabindex="-1" aria-hidden="true">${art(s, 'st-img')}${watch(s)}</a>
         <div class="mc-logo-row">${pubs(s)}</div>
         <h3 class="mc-t"><a href="${esc(s.href)}">${esc(s.title)}</a></h3>
         <p class="mc-x">${esc(s.impact)}</p>
@@ -80,6 +82,8 @@
       const feat = data.find((s) => s.featured) || data[0];
       const top = data.find((s) => s.href === 'story-towing.html');
       let rest = data.filter((s) => s !== feat && s !== top);
+      const vid = rest.find((s) => s.video);
+      if (vid) rest = [vid, ...rest.filter((s) => s !== vid)];
       if (mode === 'popular') rest = [...rest].sort((a, b) => POPULAR.indexOf(a.href) - POPULAR.indexOf(b.href));
       const trio = [...(top ? [side(top, 'Pulitzer Prize 2026 · ')] : []), ...rest.slice(0, 2).map((s) => side(s))];
       document.getElementById('feed').innerHTML = lead(feat) + `<div class="trio">${trio.join('')}</div>`;

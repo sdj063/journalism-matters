@@ -741,3 +741,24 @@ article section.jm-focus > *:nth-child(n+4){animation-delay:.32s}
 .scope-hero h1{margin:10px 0 12px;font-family:Newsreader,Georgia,serif;font-weight:400;font-size:46px;line-height:1.08;letter-spacing:-.02em}
 .scope-intro{margin:0;max-width:46rem;font-size:18px;line-height:1.6;color:var(--body)}
 .scope-n{margin:14px 0 0;font-size:13px;color:var(--muted)}
+
+/* Video-led story: poster linking to the broadcast */
+.vposter{position:relative}
+.vp-main{position:relative;display:flex;align-items:flex-end;aspect-ratio:21/9;min-height:260px;overflow:hidden;text-decoration:none;color:#fff;background:radial-gradient(120% 140% at 80% 10%,#2b4a63 0%,#13222f 55%,#0b141c 100%)}
+.vp-art{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:6%;color:rgba(160,205,235,.35);pointer-events:none}
+.vp-art svg{height:72%;width:auto}
+.vp-art svg:nth-child(1){transform:rotate(-18deg) translateY(8%);height:52%}
+.vp-art svg:nth-child(3){transform:rotate(14deg) translateY(-6%);height:46%}
+.vp-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:84px;height:84px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(0,0,0,.35);transition:transform .2s ease}
+.vp-play svg{width:38px;height:38px;fill:#fff;margin-left:5px}
+.vp-main:hover .vp-play,.vp-main:focus-visible .vp-play{transform:translate(-50%,-50%) scale(1.08)}
+.vp-txt{position:relative;display:flex;flex-direction:column;gap:4px;padding:24px 28px;width:100%;background:linear-gradient(transparent,rgba(0,0,0,.55))}
+.vp-k{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.8)}
+.vp-t{font-family:Newsreader,Georgia,serif;font-size:30px;line-height:1.1}
+.vp-s{font-size:14px;color:rgba(255,255,255,.85)}
+.vp-alt{display:inline-block;margin-top:10px;font-size:14px;font-weight:500}
+@media(max-width:639px){.vp-main{aspect-ratio:4/3}.vp-play{width:64px;height:64px}.vp-t{font-size:24px}}
+/* Watch badge on cards */
+.tc-img,.mc-img{position:relative}
+.watch{position:absolute;left:12px;bottom:12px;display:inline-flex;align-items:center;gap:6px;background:rgba(0,0,0,.78);color:#fff;font-size:12px;font-weight:600;padding:6px 10px 6px 8px;border-radius:999px}
+.watch svg{width:14px;height:14px;fill:#fff}
