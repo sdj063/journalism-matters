@@ -770,3 +770,7 @@ article section.jm-focus > *:nth-child(n+4){animation-delay:.32s}
 
 .fi.flag{width:1.5em;height:1.125em;line-height:1;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.12);background-size:cover;flex:none}
 .flag-globe{width:1.2em;height:1.2em;fill:none;stroke:currentColor;stroke-width:1.8;flex:none}
+
+.portrait{position:relative;margin:0}
+.portrait img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center top}
+.portrait figcaption{position:absolute;right:8px;bottom:6px;font-size:11px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.7)}
