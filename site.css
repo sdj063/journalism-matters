@@ -767,3 +767,6 @@ article section.jm-focus > *:nth-child(n+4){animation-delay:.32s}
 .navtab{margin-left:10px;font-size:14px;font-weight:600;color:var(--ink);text-decoration:none;padding:6px 12px;border:1px solid var(--rule);border-radius:999px;white-space:nowrap}
 .navtab:hover{background:var(--stone)}
 .navtab[aria-current="page"]{background:var(--accent);border-color:var(--accent);color:#fff}
+
+.fi.flag{width:1.5em;height:1.125em;line-height:1;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.12);background-size:cover;flex:none}
+.flag-globe{width:1.2em;height:1.2em;fill:none;stroke:currentColor;stroke-width:1.8;flex:none}
