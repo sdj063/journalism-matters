@@ -777,6 +777,4 @@ article section.jm-focus > *:nth-child(n+4){animation-delay:.32s}
 
 /* Under-development notice on the homepage */
 .devnote-wrap{padding-top:24px}
-.devnote{display:flex;align-items:center;gap:10px;background:#FFF4E2;border:1px solid #EFC98C;border-radius:10px;padding:12px 16px;font-size:15px;font-weight:500;color:#6B4A12}
-.devnote svg{width:20px;height:20px;flex:none;fill:none;stroke:#B9781C;stroke-width:2;stroke-linecap:round}
 .devnote-wrap + .hcards-band .hcards{padding-top:20px}
