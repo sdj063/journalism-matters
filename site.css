@@ -774,3 +774,9 @@ article section.jm-focus > *:nth-child(n+4){animation-delay:.32s}
 .portrait{position:relative;margin:0}
 .portrait img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center top}
 .portrait figcaption{position:absolute;right:8px;bottom:6px;font-size:11px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.7)}
+
+/* Under-development notice on the homepage */
+.devnote-wrap{padding-top:24px}
+.devnote{display:flex;align-items:center;gap:10px;background:#FFF4E2;border:1px solid #EFC98C;border-radius:10px;padding:12px 16px;font-size:15px;font-weight:500;color:#6B4A12}
+.devnote svg{width:20px;height:20px;flex:none;fill:none;stroke:#B9781C;stroke-width:2;stroke-linecap:round}
+.devnote-wrap + .hcards-band .hcards{padding-top:20px}
