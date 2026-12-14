@@ -42,6 +42,7 @@
     'story-tankcleaning.html': '<path d="M12 2.7C9 7 6 10 6 14a6 6 0 0 0 12 0c0-4-3-7-6-11.3z"/><path d="M9 15a3 3 0 0 0 3 3"/>',
     'story-heerlen.html': '<path d="M3 11l5-4 5 4v9H3z"/><path d="M13 11l4-3 4 3v9h-8"/><path d="M6.5 20v-4h3v4"/>',
     'story-onderwereld.html': '<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v4M8 22h8"/>',
+    'story-girlsingreen.html': '<circle cx="12" cy="12" r="9"/><path d="M12 7l4 3-1.5 4.5h-5L8 10z"/><path d="M12 3v4M16 10l4.5-1.5M14.5 14.5l2.5 4M9.5 14.5L7 18.5M8 10L3.5 8.5"/>',
     'story-towing.html': '<path d="M2 17V9h7l3 4h4v4"/><circle cx="6" cy="17" r="2"/><circle cx="17" cy="17" r="2"/><path d="M8 17h7"/><path d="M16 13V6l5-3"/><path d="M21 3v4a2 2 0 1 1-2 2"/>',
     'story-guptaleaks.html': '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="m2 7 10 7 10-7"/><path d="M17 2l1 2M20 3l-1.5 1.5"/>',
   };
