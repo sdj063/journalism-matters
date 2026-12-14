@@ -86,14 +86,14 @@
     const POPULAR = ['story-greenbelt.html', 'story-guptaleaks.html', 'story-poisoned.html', 'story-unfounded.html', 'story-elpais.html', 'story-bickershaw.html', 'story-pfas.html', 'story-ghana.html', 'story-civio.html'];
     const render = (mode) => {
       const feat = data.find((s) => s.featured) || data[0];
-      const top = data.find((s) => s.href === 'story-towing.html');
-      let rest = data.filter((s) => s !== feat && s !== top);
+      const pinned = ['story-potsdam.html', 'story-elpais.html', 'story-towing.html'].map((h) => data.find((s) => s.href === h)).filter((s) => s && s !== feat);
+      let rest = data.filter((s) => s !== feat && !pinned.includes(s));
       const vid = rest.find((s) => s.video);
       if (vid) rest = [vid, ...rest.filter((s) => s !== vid)];
       if (mode === 'popular') rest = [...rest].sort((a, b) => POPULAR.indexOf(a.href) - POPULAR.indexOf(b.href));
-      const trio = [...(top ? [side(top, 'Pulitzer Prize 2026 · ')] : []), ...rest.slice(0, 2).map((s) => side(s))];
+      const trio = pinned.map((s) => side(s));
       document.getElementById('feed').innerHTML = lead(feat) + `<div class="trio">${trio.join('')}</div>`;
-      document.getElementById('xcards').innerHTML = rest.slice(2).map(xcard).join('');
+      document.getElementById('xcards').innerHTML = rest.map(xcard).join('');
       for (const b of document.querySelectorAll('.feed button')) b.setAttribute('aria-pressed', String(b.dataset.feed === mode));
     };
     for (const b of document.querySelectorAll('.feed button')) b.addEventListener('click', () => render(b.dataset.feed));
