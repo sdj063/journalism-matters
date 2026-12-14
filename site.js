@@ -38,6 +38,10 @@
     'story-unfounded.html': '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h4"/><path d="M14 2v6h6"/><path d="M20 8v3"/><circle cx="16.5" cy="17.5" r="3.5"/><path d="m21 22-2-2"/>',
     'story-phages.html': '<path d="M12 2l4 2.3v4.4L12 11 8 8.7V4.3z"/><path d="M11 11h2v7h-2z"/><path d="M9 18h6"/><path d="M10 18l-3 3M14 18l3 3M12 18v4"/>',
     'story-haaretz.html': '<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/><path d="M15 3h6v6"/><path d="M21 3l-7 7"/>',
+    'story-mumc.html': '<path d="M3 21h18"/><path d="M5 21V7h14v14"/><path d="M12 10v6M9 13h6"/><path d="M9 3h6v4H9z"/>',
+    'story-tankcleaning.html': '<path d="M12 2.7C9 7 6 10 6 14a6 6 0 0 0 12 0c0-4-3-7-6-11.3z"/><path d="M9 15a3 3 0 0 0 3 3"/>',
+    'story-heerlen.html': '<path d="M3 11l5-4 5 4v9H3z"/><path d="M13 11l4-3 4 3v9h-8"/><path d="M6.5 20v-4h3v4"/>',
+    'story-onderwereld.html': '<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v4M8 22h8"/>',
     'story-towing.html': '<path d="M2 17V9h7l3 4h4v4"/><circle cx="6" cy="17" r="2"/><circle cx="17" cy="17" r="2"/><path d="M8 17h7"/><path d="M16 13V6l5-3"/><path d="M21 3v4a2 2 0 1 1-2 2"/>',
     'story-guptaleaks.html': '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="m2 7 10 7 10-7"/><path d="M17 2l1 2M20 3l-1.5 1.5"/>',
   };
