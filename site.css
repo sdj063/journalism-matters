@@ -778,3 +778,16 @@ article section.jm-focus > *:nth-child(n+4){animation-delay:.32s}
 /* Under-development notice on the homepage */
 .devnote-wrap{padding-top:24px}
 .devnote-wrap + .hcards-band .hcards{padding-top:20px}
+/* Mobile and tablet: keep the main menu visible as a swipeable strip */
+.mstrip{display:none}
+@media(max-width:1023px){
+.mstrip{display:block;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);background:#fff;position:relative}
+.mstrip::after{content:"";position:absolute;top:0;right:0;bottom:0;width:28px;background:linear-gradient(to right,rgba(255,255,255,0),#fff);pointer-events:none}
+.mstrip-in{display:flex;align-items:center;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:10px 20px;scroll-padding-left:20px}
+.mstrip-in::-webkit-scrollbar{display:none}
+.mstrip a{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:500;color:var(--ink);text-decoration:none;padding:7px 12px;border-radius:999px;border:1px solid var(--rule);white-space:nowrap;min-height:34px}
+.mstrip a:last-child{margin-right:12px}
+.mstrip a[aria-current="page"]{color:var(--accent);border-color:var(--accent);font-weight:600}
+.mstrip a.ms-tab{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+.hd{border-bottom:0}
+}
