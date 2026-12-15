@@ -791,3 +791,25 @@ article section.jm-focus > *:nth-child(n+4){animation-delay:.32s}
 .mstrip a.ms-tab{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
 .hd{border-bottom:0}
 }
+/* Phone: larger, more readable type and bigger tap targets */
+@media(max-width:639px){
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.devnote{font-size:17px!important;padding:12px 16px!important}
+.devnote-wrap{padding-top:16px!important}
+.hcards{gap:14px;padding-top:18px;padding-bottom:20px}
+.hcard{padding:22px 22px 20px;border-left:4px solid var(--accent)}
+.hcard h2{font-size:30px;margin-bottom:8px}
+.hcard p{font-size:17.5px;line-height:1.6;margin-bottom:14px}
+.hcard-cta{font-size:16.5px}
+.mcard{padding:12px 12px 16px}
+.mc-t{font-size:24px;line-height:1.2}
+.mc-x{font-size:16.5px;line-height:1.55}
+.mc-m{font-size:14px}
+.mc-img .st-img.art{aspect-ratio:5/2}
+.mc-img .art svg{max-width:56px}
+.st-btns{grid-template-columns:repeat(3,minmax(0,1fr))!important;width:100%}
+.sbtn,.tcard .sbtn,.mcard .sbtn,.st-side .sbtn{font-size:13.5px;padding:10px 4px;min-height:42px}
+.tc-x,.fc-x{font-size:16.5px}
+.st-m,.tc-m,.fc-m{font-size:14px}
+.mstrip a{font-size:15px;min-height:38px;padding:8px 14px}
+}
