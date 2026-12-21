@@ -49,7 +49,7 @@
   const watch = (s) => s.video ? '<span class="watch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Watch · English subtitles</span>' : '';
     const art = (s, cls) => {
     const real = s.img && s.img.indexOf('story-a.jpg') < 0 && s.img.indexOf('story-b.jpg') < 0;
-    if (real || !ICON[s.href]) return `<img class="${cls}${s.fit === 'full' ? ' st-full' : s.fit === 'contain' ? ' st-contain' : ''}" src="${s.img}" alt="${s.alt}">`;
+    if (real || !ICON[s.href]) return `<img class="${cls}${s.fit === 'full' ? ' st-full' : s.fit === 'contain' ? ' st-contain' : ''}" src="${s.img}" alt="${s.alt}"${s.pos ? ` style="object-position:${s.pos}"` : ''}>`;
     return `<span class="${cls} art" role="img" aria-label="Illustration: ${s.theme}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[s.href]}</svg></span>`;
   };
   const feedEl = document.getElementById('xcards');
