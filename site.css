@@ -972,3 +972,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .ih-chips,.ib-chips{gap:6px 16px!important}
 @media(max-width:639px){.ib-chip .ib-ico{width:18px;height:18px}}
 .ib-chip .ib-ico{order:2}
+/* Impact types: black icon on the left, inside a light badge */
+.ib-chip .ib-ico{order:0;color:#111}
+.ib-chip,.ib-chip[class*="ib-"]{display:inline-flex!important;align-items:center;gap:6px;background:#F1EFEA!important;border:1px solid #E2DED6!important;border-radius:3px!important;padding:4px 9px 4px 7px!important;color:#1A1A1A!important;font-size:11.5px!important}
+.ibox .ib-chip{background:#fff!important}
+.ih-chips,.ib-chips{gap:6px!important}
