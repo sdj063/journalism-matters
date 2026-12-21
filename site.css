@@ -899,3 +899,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 /* Featured card: place and year beside the publication names */
 .fc-logo{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
 .fc-place{font-size:14px;font-weight:500;color:var(--muted);white-space:nowrap}
+/* All cards: publication names with place and year at the top */
+.mc-logo-row{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px}
+.mc-logo-row .mc-pubs{flex:0 1 auto}
+.tc-logo-row{padding:0;margin-bottom:2px}

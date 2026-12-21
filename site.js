@@ -71,20 +71,19 @@
     const side = (s, kick) => `<article class="tcard">
         <a class="tc-img" href="${esc(s.href)}" tabindex="-1" aria-hidden="true">${art(s, 'st-img')}${watch(s)}</a>
         <div class="tc-body">
+          <div class="mc-logo-row tc-logo-row">${pubs(s)}<span class="fc-place">${esc(s.meta.split(' · ').slice(1).join(' · '))}</span></div>
           ${s.ih ? ihead(s) : ''}
           <h3 class="tc-t${s.ih ? ' mc-t2' : ''}"><a href="${esc(s.href)}">${esc(s.title)}</a></h3>
           ${s.ih ? '' : `<p class="tc-x">${esc(s.impact)}</p>`}
-          <p class="tc-m">${esc(s.meta)}</p>
           ${btns(s)}
         </div></article>`;
     const box = (href, title, text, cta) => `<a class="xbox" href="${esc(href)}"><h4>${title}</h4><p>${esc(text || '')}</p><span class="xbox-cta">${cta} <span class="ar">→</span></span></a>`;
     const xcard = (s) => `<article class="mcard">
         <a class="mc-img" href="${esc(s.href)}" tabindex="-1" aria-hidden="true">${art(s, 'st-img')}${watch(s)}</a>
-        <div class="mc-logo-row">${pubs(s)}</div>
+        <div class="mc-logo-row">${pubs(s)}<span class="fc-place">${esc(s.meta.split(' · ').slice(1).join(' · '))}</span></div>
         ${s.ih ? ihead(s) : ''}
         <h3 class="mc-t${s.ih ? ' mc-t2' : ''}"><a href="${esc(s.href)}">${esc(s.title)}</a></h3>
         ${s.ih ? '' : `<p class="mc-x">${esc(s.impact)}</p>`}
-        <p class="mc-m">${esc(s.meta.split(' · ').slice(1).join(' · '))}</p>
         ${btns(s)}</article>`;
     const POPULAR = ['story-greenbelt.html', 'story-guptaleaks.html', 'story-poisoned.html', 'story-unfounded.html', 'story-elpais.html', 'story-bickershaw.html', 'story-pfas.html', 'story-ghana.html', 'story-civio.html'];
     const render = (mode) => {
