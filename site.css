@@ -929,3 +929,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .mc-logo[src*="logo-elpais"]{height:26px!important}
 .fc-logo .mc-logo[src*="logo-elpais"]{height:30px!important}
 .pub-logo[src*="logo-elpais"]{height:31px!important;width:auto}
+/* ProPublica wordmark: long and narrow, sized to a similar width as the other mastheads */
+.mc-logo[src*="logo-propublica"]{height:22px!important}
+.fc-logo .mc-logo[src*="logo-propublica"]{height:26px!important}
+.pub-logo[src*="logo-propublica"]{height:26px!important;width:auto}
