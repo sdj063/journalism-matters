@@ -1016,3 +1016,29 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 /* The Fourth Estate's masthead is stacked on three lines: drawn taller so its name stays readable */
 .mc-logo-row .mc-logo.mc-logo[src*="logo-fourthestate"],.pubs .pub-logo.pub-logo[src*="logo-fourthestate"]{height:42px!important}
 @media(max-width:639px){.mc-logo-row .mc-logo.mc-logo[src*="logo-fourthestate"],.pubs .pub-logo.pub-logo[src*="logo-fourthestate"]{height:38px!important}}
+/* Flag and year always stay on the top row at the right; a long masthead scales down to fit beside them */
+.mc-logo-row,.fc-logo{flex-wrap:nowrap!important;align-items:flex-start}
+.mc-logo-row .mc-pubs,.fc-logo .mc-pubs{min-width:0!important;flex:1 1 auto!important;max-width:100%}
+.mc-logo-row .fc-place,.fc-logo .fc-place{flex:0 0 auto!important;margin-left:auto!important;white-space:nowrap}
+.mc-logo-row .mc-logo.mc-logo,.tc-logo-row .mc-logo.mc-logo{height:auto!important;width:auto!important;max-height:26px;max-width:100%!important}
+.fc-logo .mc-logo.mc-logo{height:auto!important;width:auto!important;max-height:30px;max-width:100%!important}
+.mc-logo-row .mc-logo.mc-logo[src*="logo-fourthestate"]{max-height:42px}
+@media(max-width:639px){
+.mc-logo-row .mc-logo.mc-logo,.tc-logo-row .mc-logo.mc-logo,.fc-logo .mc-logo.mc-logo{max-height:24px}
+.mc-logo-row .mc-logo.mc-logo[src*="logo-fourthestate"]{max-height:38px}
+}
+.mc-logo-row .mc-logo.mc-logo,.tc-logo-row .mc-logo.mc-logo{max-height:26px!important}
+.fc-logo .mc-logo.mc-logo{max-height:30px!important}
+.mc-logo-row .mc-logo.mc-logo[src*="logo-fourthestate"]{max-height:42px!important}
+@media(max-width:639px){
+.mc-logo-row .mc-logo.mc-logo,.tc-logo-row .mc-logo.mc-logo,.fc-logo .mc-logo.mc-logo{max-height:24px!important}
+.mc-logo-row .mc-logo.mc-logo[src*="logo-fourthestate"]{max-height:38px!important}
+}
+/* Give cards enough width for masthead + flag: 3 across only on wide screens */
+@media(min-width:768px) and (max-width:1099px){
+.trio{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.trio > :nth-child(3){grid-column:1 / -1}
+.xcards{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(max-width:699px){.xcards{grid-template-columns:minmax(0,1fr)!important}}
+@media(max-width:767px){.xcards{grid-template-columns:minmax(0,1fr)!important}}
