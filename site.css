@@ -906,3 +906,11 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 /* Country flag beside the year on story cards */
 .fc-place{display:inline-flex;align-items:center;gap:7px}
 .mc-flag{width:1.5em!important;height:1.125em;line-height:1.125em;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.12);background-size:cover;flex:0 0 auto}
+
+/* Local flag images (replaces the external flag library) */
+.fi{display:inline-block;background-size:cover;background-position:center;background-repeat:no-repeat;vertical-align:middle}
+.fi-au{background-image:url(assets/flags/au.svg)}.fi-ca{background-image:url(assets/flags/ca.svg)}.fi-ch{background-image:url(assets/flags/ch.svg)}.fi-de{background-image:url(assets/flags/de.svg)}.fi-es{background-image:url(assets/flags/es.svg)}.fi-eu{background-image:url(assets/flags/eu.svg)}.fi-gb{background-image:url(assets/flags/gb.svg)}.fi-gh{background-image:url(assets/flags/gh.svg)}.fi-id{background-image:url(assets/flags/id.svg)}.fi-ie{background-image:url(assets/flags/ie.svg)}.fi-il{background-image:url(assets/flags/il.svg)}.fi-nl{background-image:url(assets/flags/nl.svg)}.fi-no{background-image:url(assets/flags/no.svg)}.fi-ph{background-image:url(assets/flags/ph.svg)}.fi-pt{background-image:url(assets/flags/pt.svg)}.fi-us{background-image:url(assets/flags/us.svg)}.fi-za{background-image:url(assets/flags/za.svg)}
+/* Flag and year aligned right on story cards */
+.mc-logo-row .fc-place,.fc-logo .fc-place{margin-left:auto}
+.mc-flag{width:auto!important;height:1.05em;aspect-ratio:3/2}
+.mc-flag{height:1.35em}
