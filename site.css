@@ -914,3 +914,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .mc-logo-row .fc-place,.fc-logo .fc-place{margin-left:auto}
 .mc-flag{width:auto!important;height:1.05em;aspect-ratio:3/2}
 .mc-flag{height:1.35em}
+/* Cards: publications stacked on the left, flag and year pinned top right */
+.mc-logo-row,.fc-logo{display:flex;flex-wrap:nowrap;align-items:flex-start;justify-content:space-between;gap:12px}
+.mc-logo-row .mc-pubs,.fc-logo .mc-pubs{display:flex;flex-direction:column;align-items:flex-start;flex-wrap:nowrap;gap:6px;max-width:none;flex:1 1 auto;min-width:0}
+.mc-logo-row .fc-place,.fc-logo .fc-place{margin-left:0;flex:0 0 auto;padding-top:6px}
+.fc-logo .mc-pub{border-right:0;border-left:3px solid var(--accent);text-align:left}
