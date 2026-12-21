@@ -888,3 +888,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .ih-chips,.ib-chips{gap:10px}
 .ih-chips{margin-bottom:14px}
 @media(max-width:639px){.ib-chip{font-size:20px;padding:9px 15px;white-space:normal}}
+/* Impact labels: two-thirds of the double size */
+.ib-chip{font-size:16px;padding:7px 12px;border-width:1.5px}
+.ih-chips,.ib-chips{gap:8px}
+.ih-chips{margin-bottom:11px}
+@media(max-width:639px){.ib-chip{font-size:14px;padding:6px 10px}}
