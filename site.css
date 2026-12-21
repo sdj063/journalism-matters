@@ -1079,5 +1079,5 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 }
 /* Funder logos on the Supporting journalism page (flag stays on the right) */
 .funder-logo{display:block;height:26px;width:auto;max-width:78%;object-fit:contain;object-position:left center}
-.funder-logo[src*="logo-rappler"],.funder-logo[src*="logo-lenfest"],.funder-logo[src*="logo-tinius"],.funder-logo[src*="logo-scotttrust"]{height:44px}
+.funder-logo[src*="logo-apa"],.funder-logo[src*="logo-rappler"],.funder-logo[src*="logo-lenfest"],.funder-logo[src*="logo-tinius"],.funder-logo[src*="logo-scotttrust"]{height:44px}
 .funder-logo[src*="logo-cjc"]{height:36px}
