@@ -962,3 +962,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .st-btns .sbtn:hover{text-decoration:underline;text-underline-offset:3px;background:none!important}
 .st-btns .sbtn:not(:last-child)::after{content:"|";color:#C9C4BC;font-weight:400;margin:0 12px}
 @media(max-width:639px){.st-btns .sbtn,.sbtn.sbtn{font-size:15px!important;padding:8px 0!important}}
+/* New quill is taller and slimmer than the old mark */
+.brand .logo[src*="jm-quill"]{height:76px;margin:-8px 0}
+@media(max-width:1023px){.brand .logo[src*="jm-quill"]{height:64px}}
+@media(max-width:639px){.brand .logo[src*="jm-quill"]{height:46px;margin:-4px 0}}
