@@ -1009,3 +1009,10 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .vp-main:has(.vp-img)::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(to top,rgba(8,14,22,.85) 0%,rgba(8,14,22,.35) 55%,rgba(8,14,22,.15) 100%)}
 .vp-main:has(.vp-img) .vp-play,.vp-main:has(.vp-img) .vp-txt{z-index:2}
 .vp-credit{margin:6px 0 0}
+/* Story pages: mastheads at the same 26px height as on cards, in a slightly wider Published by column */
+.pubs .pub-logo.pub-logo{height:26px!important}
+@media(min-width:1180px){.st-head > .pubs{width:260px}}
+@media(max-width:639px){.pubs .pub-logo.pub-logo{height:24px!important}}
+/* The Fourth Estate's masthead is stacked on three lines: drawn taller so its name stays readable */
+.mc-logo-row .mc-logo.mc-logo[src*="logo-fourthestate"],.pubs .pub-logo.pub-logo[src*="logo-fourthestate"]{height:42px!important}
+@media(max-width:639px){.mc-logo-row .mc-logo.mc-logo[src*="logo-fourthestate"],.pubs .pub-logo.pub-logo[src*="logo-fourthestate"]{height:38px!important}}
