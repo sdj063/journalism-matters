@@ -1079,3 +1079,4 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 }
 /* Funder logos on the Supporting journalism page (flag stays on the right) */
 .funder-logo{display:block;height:26px;width:auto;max-width:78%;object-fit:contain;object-position:left center}
+.funder-logo[src*="logo-stringer"]{height:40px}
