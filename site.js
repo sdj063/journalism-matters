@@ -63,11 +63,9 @@
     const lead = (s) => `<article class="fcard">
         <a class="fc-img" href="${esc(s.href)}" tabindex="-1" aria-hidden="true">${art(s, 'st-img')}</a>
         <div class="fc-body">
-          <div class="fc-logo">${pubs(s)}</div>
+          <div class="fc-logo">${pubs(s)}<span class="fc-place">${esc(s.meta.split(' · ').slice(1).join(' · '))}</span></div>
           ${s.ih ? ihead(s, true) : ''}
           <h2 class="fc-t${s.ih ? ' fc-t2' : ''}"><a href="${esc(s.href)}">${esc(s.title)}</a></h2>
-          <p class="fc-x"><strong>What changed:</strong> ${esc(s.impact)}</p>
-          <p class="fc-m">${esc(s.meta)}</p>
           ${btns(s)}
         </div></article>`;
     const side = (s, kick) => `<article class="tcard">
