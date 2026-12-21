@@ -59,11 +59,18 @@
     const pubs = (s) => `<div class="mc-pubs">${(s.pubs || []).map((p) => p.logo ? `<img class="mc-logo" src="${esc(p.logo)}" alt="${esc(p.name)}">` : `<span class="mc-pub">${esc(p.name)}</span>`).join('')}</div>`;
     const IT = { law: 'Law or policy changed', held: 'Officials held to account', inquiry: 'Inquiry or prosecution', corruption: 'Corruption exposed', public: 'Public mobilised', pressure: 'Political pressure', community: 'Communities served' };
     const ihead = (s, big) => `<div class="ih${big ? ' ih-big' : ''}"><div class="ih-chips">${(s.it || []).map((t) => `<span class="ib-chip ib-${t}">${IT[t]}</span>`).join('')}</div><p class="ih-h"><a href="${esc(s.href)}#impact">${esc(s.ih)}</a></p></div>`;
+    const FLAG = { 'Australia': 'au', 'Canada': 'ca', 'Germany': 'de', 'Ghana': 'gh', 'Ireland': 'ie', 'Israel': 'il', 'Netherlands': 'nl', 'Portugal': 'pt', 'South Africa': 'za', 'Spain': 'es', 'United Kingdom': 'gb', 'United States': 'us' };
+    const place = (s) => {
+      const [, country = '', year = ''] = s.meta.split(' · ');
+      const cc = FLAG[country];
+      const flag = cc ? `<span class="fi fi-${cc} mc-flag" role="img" aria-label="${esc(country)}" title="${esc(country)}"></span>` : esc(country);
+      return `<span class="fc-place">${flag}<span>${esc(year)}</span></span>`;
+    };
     const btns = (s) => `<div class="st-btns"><a class="sbtn" href="${esc(s.href)}#story">Story</a><a class="sbtn" href="${esc(s.href)}#impact">Impact</a><a class="sbtn" href="${esc(s.href)}#why">Why it matters</a></div>`;
     const lead = (s) => `<article class="fcard">
         <a class="fc-img" href="${esc(s.href)}" tabindex="-1" aria-hidden="true">${art(s, 'st-img')}</a>
         <div class="fc-body">
-          <div class="fc-logo">${pubs(s)}<span class="fc-place">${esc(s.meta.split(' · ').slice(1).join(' · '))}</span></div>
+          <div class="fc-logo">${pubs(s)}${place(s)}</div>
           ${s.ih ? ihead(s, true) : ''}
           <h2 class="fc-t${s.ih ? ' fc-t2' : ''}"><a href="${esc(s.href)}">${esc(s.title)}</a></h2>
           ${btns(s)}
@@ -71,7 +78,7 @@
     const side = (s, kick) => `<article class="tcard">
         <a class="tc-img" href="${esc(s.href)}" tabindex="-1" aria-hidden="true">${art(s, 'st-img')}${watch(s)}</a>
         <div class="tc-body">
-          <div class="mc-logo-row tc-logo-row">${pubs(s)}<span class="fc-place">${esc(s.meta.split(' · ').slice(1).join(' · '))}</span></div>
+          <div class="mc-logo-row tc-logo-row">${pubs(s)}${place(s)}</div>
           ${s.ih ? ihead(s) : ''}
           <h3 class="tc-t${s.ih ? ' mc-t2' : ''}"><a href="${esc(s.href)}">${esc(s.title)}</a></h3>
           ${s.ih ? '' : `<p class="tc-x">${esc(s.impact)}</p>`}
@@ -80,7 +87,7 @@
     const box = (href, title, text, cta) => `<a class="xbox" href="${esc(href)}"><h4>${title}</h4><p>${esc(text || '')}</p><span class="xbox-cta">${cta} <span class="ar">→</span></span></a>`;
     const xcard = (s) => `<article class="mcard">
         <a class="mc-img" href="${esc(s.href)}" tabindex="-1" aria-hidden="true">${art(s, 'st-img')}${watch(s)}</a>
-        <div class="mc-logo-row">${pubs(s)}<span class="fc-place">${esc(s.meta.split(' · ').slice(1).join(' · '))}</span></div>
+        <div class="mc-logo-row">${pubs(s)}${place(s)}</div>
         ${s.ih ? ihead(s) : ''}
         <h3 class="mc-t${s.ih ? ' mc-t2' : ''}"><a href="${esc(s.href)}">${esc(s.title)}</a></h3>
         ${s.ih ? '' : `<p class="mc-x">${esc(s.impact)}</p>`}
