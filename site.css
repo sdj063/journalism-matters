@@ -925,3 +925,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .mc-logo[src*="logo-rte"]{height:26px!important}
 .fc-logo .mc-logo[src*="logo-rte"]{height:30px!important}
 .pub-logo[src*="logo-rte"]{height:26px!important;width:auto}
+/* El País masthead sized to match the CORRECTIV logo's width */
+.mc-logo[src*="logo-elpais"]{height:26px!important}
+.fc-logo .mc-logo[src*="logo-elpais"]{height:30px!important}
+.pub-logo[src*="logo-elpais"]{height:31px!important;width:auto}
