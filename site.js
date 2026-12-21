@@ -57,12 +57,15 @@
   if (feedEl && data) {
     const esc = (v) => String(v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     const pubs = (s) => `<div class="mc-pubs">${(s.pubs || []).map((p) => p.logo ? `<img class="mc-logo" src="${esc(p.logo)}" alt="${esc(p.name)}">` : `<span class="mc-pub">${esc(p.name)}</span>`).join('')}</div>`;
+    const IT = { law: 'Law or policy changed', held: 'Officials held to account', inquiry: 'Inquiry or prosecution', corruption: 'Corruption exposed', public: 'Public mobilised', pressure: 'Political pressure', community: 'Communities served' };
+    const ihead = (s, big) => `<div class="ih${big ? ' ih-big' : ''}"><div class="ih-chips">${(s.it || []).map((t) => `<span class="ib-chip ib-${t}">${IT[t]}</span>`).join('')}</div><p class="ih-h"><a href="${esc(s.href)}#impact">${esc(s.ih)}</a></p></div>`;
     const btns = (s) => `<div class="st-btns"><a class="sbtn" href="${esc(s.href)}#story">Story</a><a class="sbtn" href="${esc(s.href)}#impact">Impact</a><a class="sbtn" href="${esc(s.href)}#why">Why it matters</a></div>`;
     const lead = (s) => `<article class="fcard">
         <a class="fc-img" href="${esc(s.href)}" tabindex="-1" aria-hidden="true">${art(s, 'st-img')}</a>
         <div class="fc-body">
           <div class="fc-logo">${pubs(s)}</div>
-          <h2 class="fc-t"><a href="${esc(s.href)}">${esc(s.title)}</a></h2>
+          ${s.ih ? ihead(s, true) : ''}
+          <h2 class="fc-t${s.ih ? ' fc-t2' : ''}"><a href="${esc(s.href)}">${esc(s.title)}</a></h2>
           <p class="fc-x"><strong>What changed:</strong> ${esc(s.impact)}</p>
           <p class="fc-m">${esc(s.meta)}</p>
           ${btns(s)}
@@ -70,8 +73,9 @@
     const side = (s, kick) => `<article class="tcard">
         <a class="tc-img" href="${esc(s.href)}" tabindex="-1" aria-hidden="true">${art(s, 'st-img')}${watch(s)}</a>
         <div class="tc-body">
-          <h3 class="tc-t"><a href="${esc(s.href)}">${esc(s.title)}</a></h3>
-          <p class="tc-x">${esc(s.impact)}</p>
+          ${s.ih ? ihead(s) : ''}
+          <h3 class="tc-t${s.ih ? ' mc-t2' : ''}"><a href="${esc(s.href)}">${esc(s.title)}</a></h3>
+          ${s.ih ? '' : `<p class="tc-x">${esc(s.impact)}</p>`}
           <p class="tc-m">${esc(s.meta)}</p>
           ${btns(s)}
         </div></article>`;
@@ -79,8 +83,9 @@
     const xcard = (s) => `<article class="mcard">
         <a class="mc-img" href="${esc(s.href)}" tabindex="-1" aria-hidden="true">${art(s, 'st-img')}${watch(s)}</a>
         <div class="mc-logo-row">${pubs(s)}</div>
-        <h3 class="mc-t"><a href="${esc(s.href)}">${esc(s.title)}</a></h3>
-        <p class="mc-x">${esc(s.impact)}</p>
+        ${s.ih ? ihead(s) : ''}
+        <h3 class="mc-t${s.ih ? ' mc-t2' : ''}"><a href="${esc(s.href)}">${esc(s.title)}</a></h3>
+        ${s.ih ? '' : `<p class="mc-x">${esc(s.impact)}</p>`}
         <p class="mc-m">${esc(s.meta.split(' · ').slice(1).join(' · '))}</p>
         ${btns(s)}</article>`;
     const POPULAR = ['story-greenbelt.html', 'story-guptaleaks.html', 'story-poisoned.html', 'story-unfounded.html', 'story-elpais.html', 'story-bickershaw.html', 'story-pfas.html', 'story-ghana.html', 'story-civio.html'];
@@ -100,6 +105,28 @@
     const scope = feedEl.dataset.scope;
     if (scope) feedEl.innerHTML = data.filter((s) => s.scope === scope).map(xcard).join('');
     else render('latest');
+    /* Filter every story by the kind of change it brought about */
+    if (!scope) {
+      const used = Object.keys(IT).filter((t) => data.some((s) => (s.it || []).includes(t)));
+      const bar = document.createElement('div');
+      bar.className = 'ifilter';
+      bar.setAttribute('role', 'group');
+      bar.setAttribute('aria-label', 'Filter stories by impact');
+      bar.innerHTML = '<span class="if-lab">Filter by impact</span><div class="if-row"><button type="button" class="if-b" data-it="" aria-pressed="true">All</button>' +
+        used.map((t) => `<button type="button" class="if-b" data-it="${t}" aria-pressed="false">${IT[t]} <span class="if-n">${data.filter((s) => (s.it || []).includes(t)).length}</span></button>`).join('') + '</div>';
+      feedEl.parentNode.insertBefore(bar, feedEl);
+      const head = feedEl.parentNode.querySelector('h2, h3');
+      const headTxt = head ? head.textContent : '';
+      bar.addEventListener('click', (ev) => {
+        const b = ev.target.closest('.if-b');
+        if (!b) return;
+        const t = b.dataset.it;
+        for (const x of bar.querySelectorAll('.if-b')) x.setAttribute('aria-pressed', String(x === b));
+        if (!t) { render('latest'); if (head) head.textContent = headTxt; return; }
+        feedEl.innerHTML = data.filter((s) => (s.it || []).includes(t)).map(xcard).join('');
+        if (head) head.textContent = IT[t];
+      });
+    }
   }
 }
 
