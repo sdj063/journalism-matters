@@ -903,3 +903,6 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .mc-logo-row{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px}
 .mc-logo-row .mc-pubs{flex:0 1 auto}
 .tc-logo-row{padding:0;margin-bottom:2px}
+/* Country flag beside the year on story cards */
+.fc-place{display:inline-flex;align-items:center;gap:7px}
+.mc-flag{width:1.5em!important;height:1.125em;line-height:1.125em;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.12);background-size:cover;flex:0 0 auto}
