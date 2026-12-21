@@ -995,3 +995,12 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 /* Wordmark tucked closer to the quill */
 .brand{gap:2px}
 @media(max-width:639px){.brand{gap:1px}}
+/* All mastheads at one common height (width follows each logo's shape) */
+.mc-logo-row .mc-logo.mc-logo,.tc-logo-row .mc-logo.mc-logo{height:26px!important;width:auto!important;max-width:100%;object-fit:contain}
+.fc-logo .mc-logo.mc-logo{height:30px!important;width:auto!important;max-width:100%;object-fit:contain}
+.pubs .pub-logo.pub-logo{height:32px!important;width:auto!important;max-width:none!important;object-fit:contain}
+@media(max-width:639px){.mc-logo-row .mc-logo.mc-logo,.tc-logo-row .mc-logo.mc-logo,.fc-logo .mc-logo.mc-logo{height:24px!important}}
+/* Never squeeze a masthead: on narrow cards the flag and year drop below, still on the right */
+.mc-logo-row,.fc-logo{flex-wrap:wrap!important}
+.mc-logo-row .mc-pubs,.fc-logo .mc-pubs{min-width:min-content}
+.mc-logo-row .fc-place,.fc-logo .fc-place{margin-left:auto!important}
