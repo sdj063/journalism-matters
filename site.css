@@ -896,3 +896,6 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 /* Artwork that must never be cropped (Girls in Green): keep its 3:2 shape */
 .st-img.st-full{aspect-ratio:3/2!important;height:auto!important;min-height:0!important;object-fit:cover;object-position:center}
 .fc-img:has(.st-full),.tc-img:has(.st-full),.mc-img:has(.st-full){background:#3F493D;display:flex;align-items:center}
+/* Featured card: place and year beside the publication names */
+.fc-logo{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+.fc-place{font-size:14px;font-weight:500;color:var(--muted);white-space:nowrap}
