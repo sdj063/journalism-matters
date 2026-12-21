@@ -1042,3 +1042,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 }
 @media(max-width:699px){.xcards{grid-template-columns:minmax(0,1fr)!important}}
 @media(max-width:767px){.xcards{grid-template-columns:minmax(0,1fr)!important}}
+/* amaBhungane's lockup (beetle, name and tagline) is drawn taller so the name reads clearly */
+.mc-logo-row .mc-logo.mc-logo[src*="logo-amabhungane"],.pubs .pub-logo.pub-logo[src*="logo-amabhungane"]{max-height:38px!important;height:38px!important}
+.mc-logo-row .mc-logo.mc-logo[src*="logo-amabhungane"]{height:auto!important}
+@media(max-width:639px){.mc-logo-row .mc-logo.mc-logo[src*="logo-amabhungane"],.pubs .pub-logo.pub-logo[src*="logo-amabhungane"]{max-height:34px!important}}
