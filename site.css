@@ -933,3 +933,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .mc-logo[src*="logo-propublica"]{height:22px!important}
 .fc-logo .mc-logo[src*="logo-propublica"]{height:26px!important}
 .pub-logo[src*="logo-propublica"]{height:26px!important;width:auto}
+/* All mastheads at the same visual size as CORRECTIV (same area; width set per logo via --lf) */
+.mc-logo-row .mc-logo.mc-logo,.tc-logo-row .mc-logo.mc-logo{width:calc(111px * var(--lf,1))!important;height:auto!important;max-width:100%;max-height:none!important;object-fit:contain}
+.fc-logo .mc-logo.mc-logo{width:calc(129px * var(--lf,1))!important;height:auto!important;max-width:100%;max-height:none!important;object-fit:contain}
+.pubs .pub-logo.pub-logo{width:calc(135px * var(--lf,1))!important;height:auto!important;max-width:100%;max-height:none!important;object-fit:contain}
