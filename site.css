@@ -921,3 +921,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .fc-logo .mc-pub{border-right:0;border-left:3px solid var(--accent);text-align:left}
 /* Portrait artwork shown whole (Haaretz) on a dark background matching its edges */
 .st-img.st-contain{object-fit:contain!important;background:linear-gradient(#150709,#000)}
+/* RTÉ mark is drawn tight to its edges: size it down to sit level with the other mastheads */
+.mc-logo[src*="logo-rte"]{height:26px!important}
+.fc-logo .mc-logo[src*="logo-rte"]{height:30px!important}
+.pub-logo[src*="logo-rte"]{height:26px!important;width:auto}
