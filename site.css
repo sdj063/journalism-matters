@@ -883,3 +883,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .if-row::-webkit-scrollbar{display:none}
 .if-b{flex:0 0 auto;white-space:nowrap}
 }
+/* Impact labels at double size */
+.ib-chip{font-size:24px;padding:10px 18px;border-width:2px}
+.ih-chips,.ib-chips{gap:10px}
+.ih-chips{margin-bottom:14px}
+@media(max-width:639px){.ib-chip{font-size:20px;padding:9px 15px;white-space:normal}}
