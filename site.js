@@ -58,7 +58,7 @@
     const esc = (v) => String(v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     const pubs = (s) => `<div class="mc-pubs">${(s.pubs || []).map((p) => p.logo ? `<img class="mc-logo" src="${esc(p.logo)}" alt="${esc(p.name)}" style="--lf:${p.lf || 1}">` : `<span class="mc-pub">${esc(p.name)}</span>`).join('')}</div>`;
     const IT = { law: 'Law or policy changed', held: 'Officials held to account', inquiry: 'Inquiry or prosecution', corruption: 'Corruption exposed', public: 'Public mobilised', pressure: 'Political pressure', community: 'Communities served' };
-    const ihead = (s, big) => `<div class="ih${big ? ' ih-big' : ''}"><div class="ih-chips">${(s.it || []).map((t) => `<span class="ib-chip ib-${t}">${IT[t]}</span>`).join('')}</div><p class="ih-h"><a href="${esc(s.href)}#impact">${esc(s.ih)}</a></p></div>`;
+    const ihead = (s, big) => `<div class="ih${big ? ' ih-big' : ''}"><div class="ih-chips">${(s.it || []).map((t) => `<span class="ib-chip ib-${t}">${IT[t]}</span>`).join(' ')}</div><p class="ih-h"><a href="${esc(s.href)}#impact">${esc(s.ih)}</a></p></div>`;
     const FLAG = { 'Australia': 'au', 'Canada': 'ca', 'Germany': 'de', 'Ghana': 'gh', 'Ireland': 'ie', 'Israel': 'il', 'Netherlands': 'nl', 'Portugal': 'pt', 'South Africa': 'za', 'Spain': 'es', 'United Kingdom': 'gb', 'United States': 'us' };
     const place = (s) => {
       const [, country = '', year = ''] = s.meta.split(' · ');
