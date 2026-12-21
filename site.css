@@ -1077,3 +1077,5 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .mc-logo-row .mc-logo.mc-logo,.tc-logo-row .mc-logo.mc-logo,.fc-logo .mc-logo.mc-logo,
 .mc-logo-row .mc-logo.mc-logo[src*="logo-fourthestate"],.mc-logo-row .mc-logo.mc-logo[src*="logo-amabhungane"]{height:15px!important;max-height:15px!important}
 }
+/* Funder logos on the Supporting journalism page (flag stays on the right) */
+.funder-logo{display:block;height:26px;width:auto;max-width:78%;object-fit:contain;object-position:left center}
