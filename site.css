@@ -985,3 +985,6 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 /* Impact badges in the site red with white text and icons, like the Submit a story button */
 .ib-chip,.ib-chip[class*="ib-"],.ibox .ib-chip{background:var(--accent)!important;border:1px solid var(--accent)!important;color:#fff!important;border-radius:7px!important}
 .ib-chip .ib-ico{color:#fff!important}
+/* Impact badges: red pills, text only */
+.ib-chip .ib-ico{display:none!important}
+.ib-chip,.ib-chip[class*="ib-"],.ibox .ib-chip{border-radius:999px!important;padding:5px 12px!important;gap:0!important}
