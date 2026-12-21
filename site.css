@@ -981,3 +981,4 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .brand .logo[src*="jm-quill"]{height:70px;margin:-6px 0}
 @media(max-width:1023px){.brand .logo[src*="jm-quill"]{height:60px}}
 @media(max-width:639px){.brand .logo[src*="jm-quill"]{height:42px;margin:-3px 0}}
+.ib-chip,.ib-chip[class*="ib-"]{border-radius:7px!important}
