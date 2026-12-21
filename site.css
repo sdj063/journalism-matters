@@ -937,3 +937,16 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .mc-logo-row .mc-logo.mc-logo,.tc-logo-row .mc-logo.mc-logo{width:calc(111px * var(--lf,1))!important;height:auto!important;max-width:100%;max-height:none!important;object-fit:contain}
 .fc-logo .mc-logo.mc-logo{width:calc(129px * var(--lf,1))!important;height:auto!important;max-width:100%;max-height:none!important;object-fit:contain}
 .pubs .pub-logo.pub-logo{width:calc(135px * var(--lf,1))!important;height:auto!important;max-width:100%;max-height:none!important;object-fit:contain}
+/* Impact types as newspaper-style kickers: plain small capitals, no pills or tinted boxes */
+.ib-chip,.ib-chip[class*="ib-"]{background:none!important;border:0!important;border-radius:0!important;padding:0!important;font-family:Inter,system-ui,sans-serif;font-size:12.5px!important;font-weight:700;letter-spacing:.08em;text-transform:uppercase;line-height:1.2;color:var(--accent)!important;white-space:nowrap}
+.ih-chips,.ib-chips{gap:0 0!important;flex-wrap:wrap;row-gap:4px!important}
+.ib-chip+.ib-chip{margin-left:10px;padding-left:10px!important;border-left:1px solid #C9C4BC!important}
+.ih-chips{margin-bottom:8px!important}
+@media(max-width:639px){.ib-chip,.ib-chip[class*="ib-"]{font-size:12px!important;white-space:normal}}
+/* Kickers flow as one line of text, separated by a middle dot that stays at the end of a line when it wraps */
+.ih-chips,.ib-chips{display:block!important}
+.ib-chip,.ib-chip[class*="ib-"]{display:inline!important}
+.ib-chip+.ib-chip{margin-left:0!important;padding-left:0!important;border-left:0!important}
+.ib-chip:not(:last-child)::after{content:"\00B7";color:#A59E94;margin:0 8px;font-weight:700}
+.ib-chips{display:inline!important}
+.ib-chip:not(:last-child)::after{margin:0 3px 0 8px}
