@@ -1422,3 +1422,16 @@ body.mx .mstrip .mx-b-th>span:last-child{display:inline-flex;align-items:center;
 .sf input,.sf select,.sf textarea{font-size:16px!important}
 .sf-acts .btn{width:100%;min-height:50px}
 }
+/* Events page */
+.ev-hero h1{max-width:860px}
+.ev-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:24px}
+.ev-card{border:1px solid #E2DED6;border-radius:6px;padding:22px 24px;background:#fff}
+.ev-card p,.ev-card h3{margin:0}
+.ev-date{font:600 12.5px/1 Inter,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.ev-t{margin-top:10px!important;font:600 24px/1.2 Newsreader,Georgia,serif}
+.ev-where{margin-top:6px!important;font-size:15px;color:#333}
+.ev-d{margin-top:12px!important;font-size:15.5px;line-height:1.55;color:var(--body)}
+.ev-why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:20px}
+.ev-why h3{margin:0 0 8px;font:600 21px/1.25 Newsreader,Georgia,serif}
+@media(max-width:767px){.ev-cards,.ev-why{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:639px){.ev-hero h1{font-size:34px}}
