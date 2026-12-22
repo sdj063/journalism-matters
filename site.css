@@ -1457,3 +1457,27 @@ body.mx .mstrip .mx-b-th>span:last-child{display:inline-flex;align-items:center;
 #mhome .mx-sec>.mx-ich .mx-ic{font-size:13.5px;padding:6px 12px}
 .mx-cl .mx-fl{margin:0 0 0 auto;flex:0 0 auto}
 }
+@media(min-width:1024px){.ac-cards{grid-template-columns:repeat(4,minmax(0,1fr))}}
+/* Submit a story: match the site's page style */
+.sf-hero h1{max-width:900px}
+.sf-wrap{max-width:none;padding-top:8px;padding-bottom:72px}
+.sf{max-width:860px;gap:0}
+.sf-box{background:none!important;border:0!important;border-top:1px solid var(--ink,#1A1A1A)!important;border-radius:0!important;padding:26px 0 36px!important}
+.sf-box legend{font:600 28px/1.2 Newsreader,Georgia,serif!important;margin-bottom:8px!important}
+.sf-help{font-size:16px!important;line-height:1.55;color:var(--body)!important;margin-bottom:18px!important}
+.sf-f label{font-size:14px!important;font-weight:600}
+.sf input[type=text],.sf input[type=email],.sf input[type=url],.sf input[type=date],.sf select,.sf textarea{border:1px solid #CFCAC1!important;border-radius:8px!important;padding:12px 14px!important;font-size:16px!important;min-height:48px!important;background:#fff}
+.sf input:hover,.sf select:hover,.sf textarea:hover{border-color:#9C978E!important}
+.sf-case{border:1px solid #CFCAC1!important;border-radius:10px!important;padding:16px 18px!important}
+.sf-case-t{font-size:16px!important}
+.sf-case-d{font-size:14px!important}
+.sf-case:has(input:checked){background:#FBF8F3}
+.sf-notes{border-top:1px solid var(--ink,#1A1A1A);padding-top:26px;margin-bottom:24px}
+.sf-notes label{font:600 28px/1.2 Newsreader,Georgia,serif!important;margin-bottom:8px}
+.sf-add{font-size:15px!important}
+.sf-acts .btn{min-height:50px;padding-left:28px;padding-right:28px;font-size:16px}
+.sf-browse{font-weight:500;text-decoration:underline;text-underline-offset:3px}
+.sf-done{background:#FBF8F3!important;border:0!important;border-top:1px solid var(--ink,#1A1A1A)!important;border-radius:0!important;max-width:860px}
+.sf-done h2{font:600 28px/1.2 Newsreader,Georgia,serif!important}
+.sf-local,.sf-saved{max-width:860px}
+@media(max-width:639px){.sf-hero h1{font-size:34px!important}.sf-box legend,.sf-notes label{font-size:24px!important}.sf-box{padding:22px 0 30px!important}}
