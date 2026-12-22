@@ -275,9 +275,7 @@
     var wide = function(s){ var x = bits(s); return '<a class="mx-wc" href="' + esc(s.href) + '">' + pic(s, 'mx-wc-img') + (s.video ? '<span class="mx-play" aria-hidden="true"></span>' : '') + '<span class="mx-wc-t">' + esc(s.ih || s.title) + '</span><span class="mx-wc-o">' + esc(x.outlet) + '</span><span class="mx-wc-m">' + esc(x.country) + ' · ' + esc(x.year) + '</span></a>'; };
     var rest = data.filter(function(s){ return s !== feat; });
     var latest = '<section class="mx-sec mx-latest"><a class="mx-lab mx-lab-link" href="stories.html">Latest ' + IC.chev + '</a><div class="mx-row">' + rest.slice(0, 8).map(sq).join('') + '</div></section>';
-    var pkg = '<section class="mx-sec mx-pkg"><p class="mx-lab">Supporting journalism</p><a class="mx-pkg-a" href="sustaining.html"><span class="mx-pkg-h">How independent journalism is being funded around the world</span><img src="assets/bickershaw.jpg" alt="" loading="lazy"></a>' +
-      '<p class="mx-pkg-s">Investment funds, philanthropy, platform payments and reader revenue: the models keeping newsrooms alive.</p>' +
-      '<a class="mx-more" href="sustaining.html"><span>Read more</span>Explore the funding models</a></section>';
+    var pkg = '';
     var SH = [['law','Laws Changed'],['held','Held to Account'],['inquiry','Inquiries and Prosecutions'],['corruption','Corruption Exposed'],['pressure','Political Pressure'],['community','Communities Served']];
     var shelves = SH.map(function(z){
       var l = data.filter(function(s){ return (s.it || []).indexOf(z[0]) >= 0; });
