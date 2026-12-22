@@ -262,13 +262,17 @@
       if (!G) { G = groups[s.label] = { name: s.label, side: s.side, subs: [], minx: mx, maxx: mx, y: my, a }; order.push(G); }
       G.subs.push(s.short || s.outlet); (G.ids = G.ids || []).push(s.id); G.minx = Math.min(G.minx, mx); G.maxx = Math.max(G.maxx, mx); G.a = Math.max(G.a, a);
     }
+    const placed = [], narrow = w < 640 && zoom < 1.8;
+    order.sort((p, q) => q.a - p.a);
     for (const Gr of order) {
-      const label = Gr.name + ' · ' + Gr.subs.join(' · '), tw = ctx.measureText(label).width;
+      const label = narrow ? Gr.name : Gr.name + ' · ' + Gr.subs.join(' · '), tw = ctx.measureText(label).width;
       let lx = Gr.side > 0 ? Gr.maxx + r0 + 10 : Gr.minx - r0 - 10 - tw;
       if (lx < 8) lx = Gr.maxx + r0 + 10; else if (lx + tw > w - 8) lx = Gr.minx - r0 - 10 - tw;
+      { const bx = lx - 6, by = Gr.y - fs * 0.9 - 2, bw = tw + 12, bh = fs * 1.8 + 4; if (placed.some((p) => bx < p[0] + p[2] + 4 && bx + bw + 4 > p[0] && by < p[1] + p[3] + 2 && by + bh + 2 > p[1])) continue; placed.push([bx, by, bw, bh]); }
       ctx.globalAlpha = Gr.a * 0.92; ctx.fillStyle = '#FFFFFF'; ctx.fillRect(lx - 6, Gr.y - fs * 0.9 - 2, tw + 12, fs * 1.8 + 4);
       ctx.globalAlpha = Gr.a; ctx.fillStyle = '#1A1A1A'; ctx.fillText(label, lx, Gr.y);
-      if (Gr.a > 0.3) {
+      if (Gr.a > 0.3 && narrow) { const el = lblEls[Gr.ids[0]]; if (el) { el.style.transform = `translate(${(lx - 6).toFixed(1)}px,${(Gr.y - fs * 0.9 - 2).toFixed(1)}px)`; el.style.width = (tw + 12).toFixed(1) + 'px'; el.style.height = (fs * 1.8 + 4).toFixed(1) + 'px'; el.style.visibility = 'visible'; } }
+      else if (Gr.a > 0.3) {
         const top = Gr.y - fs * 0.9 - 2, hgt = fs * 1.8 + 4;
         let x0 = lx - 6;
         Gr.ids.forEach((id, k) => {
