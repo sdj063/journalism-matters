@@ -218,7 +218,7 @@
 
   /* 1. Bottom tab bar on every page (Guardian-style single bar) */
   IC.menu = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h16"/></svg>';
-  var tabs = [['index.html','Home','home'],['stories.html','Stories','stories'],['map.html','Map','map'],['sustaining.html','Funding','fund']];
+  var tabs = [['index.html','Home','home'],['stories.html','Stories','stories'],['map.html','Map','map'],['video.html','Video','video']];
   var isStory = /^story-/.test(page);
   var cur = isStory ? 'stories.html' : page;
   var bar = d.createElement('nav'); bar.className = 'mx-tabs'; bar.setAttribute('aria-label','Main');
@@ -259,7 +259,7 @@
     var html = '<a href="sustaining.html" class="mx-chip-ic mx-chip-sj"' + (page === 'sustaining.html' ? ' aria-current="page"' : '') + '>' + IC.fund + 'Supporting Journalism</a>' +
       BADGES.map(function(b){ return '<a href="' + (page === 'index.html' ? '' : 'index.html') + '#it-' + b[0] + '" data-it="' + b[0] + '"><img class="mx-th" src="' + b[2] + '" alt="" loading="lazy">' + b[1] + '</a>'; }).join('');
     strip.innerHTML = html;
-    ['map.html','video.html','about.html'].forEach(function(h){
+    ['map.html'].forEach(function(h){
       var a = keep[h]; if (!a) return;
       if (h === 'about.html' && !a.querySelector('svg')) a.insertAdjacentHTML('afterbegin', '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6M12 7.5v.5"/></svg>');
       a.classList.add('mx-chip-ic'); strip.appendChild(a);
