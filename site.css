@@ -1251,3 +1251,10 @@ body.mx-story .st-head h1{font-size:38px!important;line-height:1.08!important;fo
 }
 @media(max-width:639px){body #dc-root article>div.mx-top,body article>div.mx-top{padding:0!important;margin:0!important;max-width:none!important}}
 @media(max-width:639px){.mx-media .vp-alt,.mx-media .vp-credit{margin-left:20px;margin-right:20px}.mx-media .vp-main{border-radius:0}}
+@media(max-width:639px){
+body.mx .wordmark{font-size:33px!important}
+body.mx .logo{height:45px!important}
+body.mx .hd-top{justify-content:flex-start!important;padding-right:76px!important}
+body.mx .hd-left{margin:0}
+}
+@media(max-width:379px){body.mx .wordmark{font-size:29px!important}body.mx .logo{height:40px!important}}
