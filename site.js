@@ -293,7 +293,8 @@
     var logos = function(s){ return (s.pubs || []).map(function(p){ return p.logo ? '<img src="' + esc(p.logo) + '" alt="' + esc(p.name) + '">' : '<span>' + esc(p.name) + '</span>'; }).join(''); };
     var FLC = { 'Australia':'au','Canada':'ca','Germany':'de','Ghana':'gh','Ireland':'ie','Israel':'il','Netherlands':'nl','Portugal':'pt','South Africa':'za','Spain':'es','United Kingdom':'gb','United States':'us' };
     var flag = function(c){ return FLC[c] ? '<span class="fi fi-' + FLC[c] + ' mx-fl" aria-hidden="true"></span>' : ''; };
-    var clogos = function(s){ var l = (s.pubs || []).filter(function(p){ return p.logo; }); return l.length ? '<span class="mx-cl">' + l.map(function(p){ return '<img src="' + esc(p.logo) + '" alt="' + esc(p.name) + '" loading="lazy">'; }).join('') + '</span>' : '<span class="mx-cl mx-cl-t">' + esc(bits(s).outlet) + '</span>'; };
+    var chips = function(s){ return (s.it || []).length ? '<span class="mx-ich">' + s.it.map(function(t){ return '<span class="mx-ic">' + esc(IT[t]) + '</span>'; }).join('') + '</span>' : ''; };
+    var clogos = function(s){ var l = (s.pubs || []).filter(function(p){ return p.logo; }); return l.length ? '<span class="mx-cl">' + l.map(function(p){ return '<img src="' + esc(p.logo) + '" alt="' + esc(p.name) + '" loading="lazy">'; }).join('') + flag(bits(s).country) + '</span>' : '<span class="mx-cl mx-cl-t">' + esc(bits(s).outlet) + '</span>'; };
     var feat = data.filter(function(s){ return s.featured; })[0] || data[0];
     var b = bits(feat);
     var hero = '<section class="mx-sec"><p class="mx-lab mx-red">Featured story</p>' +
@@ -301,9 +302,9 @@
       '<h2 class="mx-hero-t"><a href="' + esc(feat.href) + '">' + esc(feat.ih || feat.title) + '</a></h2>' +
       '<div class="mx-by"><span>By</span>' + logos(feat) + '</div>' +
       '<p class="mx-deck">' + esc(feat.title) + '</p>' +
-      '<p class="mx-meta">' + flag(b.country) + esc(b.country) + ' · ' + esc(b.year) + ((feat.it || []).length ? ' · ' + esc(IT[feat.it[0]]) : '') + '</p></section>';
-    var sq = function(s){ var x = bits(s); return '<a class="mx-sq" href="' + esc(s.href) + '">' + pic(s, 'mx-sq-img') + (s.video ? '<span class="mx-play" aria-hidden="true"></span>' : '') + clogos(s) + '<span class="mx-sq-t">' + esc(s.ih || s.title) + '</span><span class="mx-sq-m">' + flag(x.country) + esc(x.country) + ' · ' + esc(x.year) + '</span></a>'; };
-    var wide = function(s){ var x = bits(s); return '<a class="mx-wc" href="' + esc(s.href) + '">' + pic(s, 'mx-wc-img') + (s.video ? '<span class="mx-play" aria-hidden="true"></span>' : '') + clogos(s) + '<span class="mx-wc-t">' + esc(s.ih || s.title) + '</span><span class="mx-wc-m">' + flag(x.country) + esc(x.country) + ' · ' + esc(x.year) + '</span></a>'; };
+      chips(feat) + '</section>';
+    var sq = function(s){ var x = bits(s); return '<a class="mx-sq" href="' + esc(s.href) + '">' + pic(s, 'mx-sq-img') + (s.video ? '<span class="mx-play" aria-hidden="true"></span>' : '') + clogos(s) + '<span class="mx-sq-t">' + esc(s.ih || s.title) + '</span>' + chips(s) + '</a>'; };
+    var wide = function(s){ var x = bits(s); return '<a class="mx-wc" href="' + esc(s.href) + '">' + pic(s, 'mx-wc-img') + (s.video ? '<span class="mx-play" aria-hidden="true"></span>' : '') + clogos(s) + '<span class="mx-wc-t">' + esc(s.ih || s.title) + '</span>' + chips(s) + '</a>'; };
     var rest = data.filter(function(s){ return s !== feat; });
     var latest = '<section class="mx-sec mx-latest"><a class="mx-lab mx-lab-link" href="stories.html">Latest ' + IC.chev + '</a><div class="mx-row">' + rest.slice(0, 8).map(sq).join('') + '</div></section>';
     var pkg = '';

@@ -1448,3 +1448,12 @@ body.mx .mstrip .mx-b-th>span:last-child{display:inline-flex;align-items:center;
 .ph-lead-img{display:block;width:100%;aspect-ratio:21/9;object-fit:cover;background:#F0EFEC}
 .mx-ph{object-fit:cover!important;background:#F0EFEC}
 @media(max-width:639px){.mc-img:has(.st-ph),.tc-img:has(.st-ph){display:block!important}.ph-lead-img{aspect-ratio:3/2}}
+/* Impact badges on phone cards (same look as laptop: red, white text) */
+@media(max-width:639px){
+.mx-ich{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.mx-ic{display:inline-flex;align-items:center;padding:5px 10px;border-radius:3px;background:var(--accent);color:#fff;font:500 12.5px/1.25 Inter,system-ui,sans-serif}
+.mx-sq .mx-ic{font-size:11.5px;padding:4px 8px}
+#mhome .mx-sec>.mx-ich{margin-top:12px}
+#mhome .mx-sec>.mx-ich .mx-ic{font-size:13.5px;padding:6px 12px}
+.mx-cl .mx-fl{margin:0 0 0 auto;flex:0 0 auto}
+}
