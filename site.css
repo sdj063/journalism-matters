@@ -1361,3 +1361,12 @@ body.mx .mstrip .mx-tsheet a.mx-tsheet-all{margin:6px 0 0!important;padding:14px
 @media(max-width:767px){.ac-grid{grid-template-columns:minmax(0,1fr);gap:36px}.ac-sec{padding-top:36px;padding-bottom:36px}}
 @media(max-width:639px){.ac-cards{grid-template-columns:minmax(0,1fr);gap:18px}.ac-card{display:grid;grid-template-columns:96px minmax(0,1fr);column-gap:16px;align-items:center}.ac-ph{grid-row:1/4;margin:0;width:96px;font-size:11px}.ac-hero h1{font-size:40px}}
 .ac-sec .h2{margin-bottom:12px}@media(max-width:639px){.ac-r{margin-top:2px!important}}
+/* Badges back to scrolling pills, icon left of text */
+@media(max-width:639px){
+body.mx .mstrip-in{display:flex!important;align-items:center!important;gap:10px!important;overflow-x:auto!important;padding:6px 20px 14px!important;scrollbar-width:none}
+body.mx .mstrip .mx-b{flex:0 0 auto!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;align-self:auto!important;gap:10px!important;height:auto!important;min-height:46px!important;padding:4px 16px 4px 4px!important;border-radius:999px!important;font:600 15.5px/1 Inter,system-ui,sans-serif!important;white-space:nowrap!important;text-align:left}
+body.mx .mstrip .mx-b .mx-ith{width:38px;height:38px}
+body.mx .mstrip .mx-b .mx-ith svg{width:20px;height:20px}
+body.mx .mstrip .mx-b-th>span:last-child{display:inline-flex;align-items:center;gap:2px}
+.mx-tsheet{top:calc(100% - 8px)}
+}
