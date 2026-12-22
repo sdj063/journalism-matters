@@ -1258,3 +1258,9 @@ body.mx .hd-top{justify-content:flex-start!important;padding-right:76px!importan
 body.mx .hd-left{margin:0}
 }
 @media(max-width:379px){body.mx .wordmark{font-size:29px!important}body.mx .logo{height:40px!important}}
+/* Logo tiles replace the old placeholder picture */
+.ph-tile{display:flex!important;align-items:center;justify-content:center;background:linear-gradient(160deg,#F5F1EA,#E7E0D5)!important;padding:16px}
+.ph-tile img{max-width:62%;max-height:30%;width:auto;height:auto;object-fit:contain;border:0!important;aspect-ratio:auto!important}
+.ph-lead{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:16px 28px;width:100%;aspect-ratio:21/9;padding:32px;background:linear-gradient(160deg,#F5F1EA,#E7E0D5)}
+.ph-lead img{height:40px;width:auto;max-width:70%;object-fit:contain}
+@media(max-width:639px){.ph-lead{aspect-ratio:3/2}.ph-lead img{height:34px}}
