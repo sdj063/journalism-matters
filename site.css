@@ -1435,3 +1435,12 @@ body.mx .mstrip .mx-b-th>span:last-child{display:inline-flex;align-items:center;
 .ev-why h3{margin:0 0 8px;font:600 21px/1.25 Newsreader,Georgia,serif}
 @media(max-width:767px){.ev-cards,.ev-why{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:639px){.ev-hero h1{font-size:34px}}
+@media(max-width:639px){
+.mx-cl{display:flex;align-items:center;gap:8px;margin-top:10px;height:20px;overflow:hidden;flex-wrap:nowrap}
+.mx-cl img{height:18px;width:auto;max-width:62%;object-fit:contain;object-position:left center;flex:0 1 auto;min-width:0}
+.mx-cl img+img{max-width:46%}
+.mx-sq .mx-cl{height:17px}.mx-sq .mx-cl img{height:15px}
+.mx-cl-t{font-size:13px;font-weight:600;color:#333;white-space:nowrap;text-overflow:ellipsis;display:block}
+.mx-wc .mx-wc-t,.mx-sq .mx-sq-t{margin-top:8px}
+}
+@media(max-width:639px){.mx-fl{display:inline-block;width:18px;height:13px;margin-right:6px;vertical-align:-1px;border-radius:2px;background-size:cover;background-position:center;box-shadow:0 0 0 .5px rgba(0,0,0,.15)}.mx-sq-m,.mx-wc-m,.mx-meta{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
