@@ -309,6 +309,8 @@
     var SH = [['law','Law or Policy Changed'],['held','Officials Held to Account'],['inquiry','Inquiry or Prosecution'],['corruption','Corruption Exposed'],['public','Public Mobilised'],['pressure','Political Pressure'],['community','Communities Served']];
     var shelves = SH.map(function(z){
       var l = data.filter(function(s){ return (s.it || []).indexOf(z[0]) >= 0; });
+      var LAST = { held: ['story-towing.html'] };
+      if (LAST[z[0]]) l = l.filter(function(s){ return LAST[z[0]].indexOf(s.href) < 0; }).concat(l.filter(function(s){ return LAST[z[0]].indexOf(s.href) >= 0; }));
       if (!l.length) return '';
       return '<section class="mx-shelf" id="it-' + z[0] + '"><h2 class="mx-sh">' + z[1] + '</h2><div class="mx-row">' + l.map(wide).join('') + '</div></section>';
     }).join('');
