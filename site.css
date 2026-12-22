@@ -1265,3 +1265,25 @@ body.mx .hd-left{margin:0}
 .ph-lead img{height:40px;width:auto;max-width:70%;object-fit:contain}
 @media(max-width:639px){.ph-lead{aspect-ratio:3/2}.ph-lead img{height:34px}}
 .hcard,.hcards .hcard{border-left:0!important}
+/* Guardian-style bottom bar (replaces the floating pill + search circle) */
+@media(max-width:639px){
+body.mx{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+.mx-tabs{left:8px!important;right:8px!important;bottom:max(6px,calc(env(safe-area-inset-bottom) - 12px))!important;gap:0!important}
+.mx-tabs-in{padding:5px!important;background:rgba(255,255,255,.86)!important;-webkit-backdrop-filter:blur(20px) saturate(1.8);backdrop-filter:blur(20px) saturate(1.8);border:1px solid rgba(0,0,0,.07)!important;box-shadow:0 6px 24px rgba(0,0,0,.13)!important}
+.mx-tabs-in a,.mx-menu-b{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:9px 0 8px;border-radius:999px;border:0;background:none;color:#121212;font:600 12px/1 Inter,system-ui,sans-serif;text-decoration:none;cursor:pointer;min-width:0}
+.mx-tabs-in a svg,.mx-menu-b svg{width:25px;height:25px}
+.mx-tabs-in a[aria-current="page"],.mx-menu-b[aria-expanded="true"]{background:rgba(18,18,18,.08);color:var(--accent)}
+.mx-search{display:none!important}
+body.mx .menu-btn{display:none!important}
+.mx-hsearch{width:46px;height:46px;border-radius:50%;border:1px solid #E2DED6;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.08);display:inline-flex;align-items:center;justify-content:center;color:#121212}
+.mx-hsearch svg{width:22px;height:22px}
+/* menu sheet */
+#mnav.mx-sheet{position:fixed;inset:0;z-index:58;background:#fff;overflow-y:auto;margin:0;max-width:none;border:0;padding:calc(10px + env(safe-area-inset-top)) 24px calc(120px + env(safe-area-inset-bottom))}
+#mnav.mx-sheet[hidden]{display:none!important}
+.mx-sheet-h{display:flex;align-items:center;justify-content:space-between;margin:0 0 18px;padding-bottom:12px;border-bottom:1px solid #E2DED6}
+.mx-sheet-h span{font:400 30px/1 Newsreader,Georgia,serif}
+.mx-sheet-x{width:44px;height:44px;border-radius:50%;border:1px solid #E2DED6;background:#fff;font-size:28px;line-height:1;color:#121212;cursor:pointer}
+#mnav.mx-sheet nav a{font-size:19px!important;padding:6px 0}
+#mnav.mx-sheet .mlab{margin-top:18px}
+body.mx-locked{overflow:hidden}
+}

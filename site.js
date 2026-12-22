@@ -216,17 +216,31 @@
     setTimeout(function(){ t.classList.add('on'); }, 10); setTimeout(function(){ t.classList.remove('on'); setTimeout(function(){ t.remove(); }, 300); }, 1600);
   };
 
-  /* 1. Floating bottom tab bar on every page */
-  var tabs = [['index.html','Home','home'],['stories.html','Stories','stories'],['map.html','Map','map'],['video.html','Video','video'],['sustaining.html','Funding','fund']];
+  /* 1. Bottom tab bar on every page (Guardian-style single bar) */
+  IC.menu = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h16"/></svg>';
+  var tabs = [['index.html','Home','home'],['stories.html','Stories','stories'],['map.html','Map','map'],['sustaining.html','Funding','fund']];
   var isStory = /^story-/.test(page);
   var cur = isStory ? 'stories.html' : page;
   var bar = d.createElement('nav'); bar.className = 'mx-tabs'; bar.setAttribute('aria-label','Main');
   bar.innerHTML = '<div class="mx-tabs-in">' + tabs.map(function(t){
     return '<a href="' + t[0] + '"' + (cur === t[0] ? ' aria-current="page"' : '') + '>' + IC[t[2]] + '<span>' + t[1] + '</span></a>';
-  }).join('') + '</div><a class="mx-search" href="stories.html#search" aria-label="Search stories">' + IC.search + '</a>';
+  }).join('') + '<button type="button" class="mx-menu-b" aria-expanded="false" aria-controls="mnav">' + IC.menu + '<span>Menu</span></button></div>';
   B.appendChild(bar);
   if (page === 'index.html') bar.querySelector('a[href="index.html"]').addEventListener('click', function(e){ e.preventDefault(); scrollTo({ top: 0, behavior: 'smooth' }); });
   if (page === 'stories.html' && location.hash === '#search') { setTimeout(function(){ var i = d.getElementById('story-search'); if (i) { i.scrollIntoView({ block: 'center' }); i.focus(); } }, 300); }
+  // Menu tab opens the site menu as a full-screen sheet
+  var mnav = d.getElementById('mnav'), mb = bar.querySelector('.mx-menu-b');
+  if (mnav) {
+    B.appendChild(mnav); mnav.classList.add('mx-sheet');
+    if (!mnav.querySelector('.mx-sheet-h')) mnav.insertAdjacentHTML('afterbegin', '<div class="mx-sheet-h"><span>Menu</span><button type="button" class="mx-sheet-x" aria-label="Close menu">&times;</button></div>');
+    var setOpen = function(o){ mnav.hidden = !o; mb.setAttribute('aria-expanded', String(o)); B.classList.toggle('mx-locked', o); var hb = d.querySelector('.menu-btn'); if (hb) hb.setAttribute('aria-expanded', String(o)); };
+    mb.addEventListener('click', function(){ setOpen(mnav.hidden); });
+    mnav.querySelector('.mx-sheet-x').addEventListener('click', function(){ setOpen(false); });
+    d.addEventListener('keydown', function(e){ if (e.key === 'Escape') setOpen(false); });
+  } else { mb.addEventListener('click', function(){ location.href = 'index.html'; }); }
+  // Search moves to the top right, like the Guardian
+  var acts = d.querySelector('.hd-actions');
+  if (acts && !acts.querySelector('.mx-hsearch')) acts.insertAdjacentHTML('afterbegin', '<a class="mx-hsearch" href="stories.html#search" aria-label="Search stories">' + IC.search + '</a>');
 
   /* 2. Section chips with round thumbnails */
   var TH = { 'local.html':'assets/bickershaw.jpg', 'national.html':'assets/girlsingreen.jpg', 'international.html':'assets/ghana-fourthestate.jpg', 'stories.html':'assets/elpais-vatican.jpg', 'manifesto.html':'assets/283c5fea6d85f231.jpg', 'video.html':'assets/phages-xray.jpg' };
