@@ -1300,3 +1300,4 @@ body.mx{padding-bottom:calc(74px + env(safe-area-inset-bottom))!important}
 body.mx .mstrip a.mx-chip-sj{padding:4px 18px 4px 14px!important}
 body.mx .mstrip a.mx-chip-ic svg{width:20px;height:20px}
 }
+.mx-sheet-x{display:inline-flex;align-items:center;justify-content:center}.mx-sheet-x svg{width:22px;height:22px}
