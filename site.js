@@ -254,28 +254,29 @@
   var acts = d.querySelector('.hd-actions');
   if (acts && !acts.querySelector('.mx-hsearch')) acts.insertAdjacentHTML('afterbegin', '<a class="mx-hsearch" href="stories.html#search" aria-label="Search stories">' + IC.search + '</a>');
 
-  /* 2. Badges under the logo: Supporting Journalism, the seven impact types, then Map, Video, About us */
-  var strip = d.querySelector('.mstrip-in');
-  if (strip) {
-    var keep = {};
-    [].slice.call(strip.querySelectorAll('a')).forEach(function(a){ keep[a.getAttribute('href')] = a; });
-    var ITI2 = {"law": "<svg class=\"ib-ico\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3v18M7 21h10M4 7h16\"/><path d=\"M4 7l-2.5 6.5a2.6 2.6 0 0 0 5 0L4 7zM20 7l-2.5 6.5a2.6 2.6 0 0 0 5 0L20 7z\"/></svg>", "held": "<svg class=\"ib-ico\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"9\" cy=\"7\" r=\"3.5\"/><path d=\"M2.5 20.5v-1a6.5 6.5 0 0 1 13 0v1\"/><path d=\"M16.5 11.5h6\"/></svg>", "inquiry": "<svg class=\"ib-ico\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M13.5 2.5l8 8-3 3-8-8z\"/><path d=\"M11.5 10.5l-8 8\"/><path d=\"M12 21.5h9.5\"/></svg>", "corruption": "<svg class=\"ib-ico\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"2\" y=\"6\" width=\"20\" height=\"12\" rx=\"1\"/><circle cx=\"12\" cy=\"12\" r=\"2.6\"/><path d=\"M6 10v4M18 10v4\"/></svg>", "public": "<svg class=\"ib-ico\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 10v4h4l8 5V5l-8 5H3z\"/><path d=\"M18.5 9a4 4 0 0 1 0 6\"/></svg>", "pressure": "<svg class=\"ib-ico\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3l9 5H3z\"/><path d=\"M4 10h16M6 10v8M10 10v8M14 10v8M18 10v8M3 21h18M4 18h16\"/></svg>", "community": "<svg class=\"ib-ico\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 11l6-5 6 5v9.5H3z\"/><path d=\"M15 9l3-2.5L21 9v11.5h-6\"/><path d=\"M7.5 20.5v-4h3v4\"/></svg>"};
-    var BADGES = [
-      ['law','Law or policy changed','assets/ctmirror-towing.jpg'],
-      ['held','Officials held to account','assets/girlsingreen.jpg'],
-      ['inquiry','Inquiry or prosecution','assets/elpais-vatican.jpg'],
-      ['corruption','Corruption exposed','assets/ghana-fourthestate.jpg'],
-      ['public','Public mobilised','assets/283c5fea6d85f231.jpg'],
-      ['pressure','Political pressure','assets/haaretz-warning.jpg'],
-      ['community','Communities served','assets/onderwereld.jpg']
-    ];
-    var html = '<a href="sustaining.html" class="mx-chip-ic mx-chip-sj"' + (page === 'sustaining.html' ? ' aria-current="page"' : '') + '><span class="mx-ith">' + "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M11 15h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 17\" /> <path d=\"m7 21 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9\" /> <path d=\"m2 16 6 6\" /> <circle cx=\"16\" cy=\"9\" r=\"2.9\" /> <circle cx=\"6\" cy=\"5\" r=\"3\" /></svg>" + '</span>Supporting Journalism</a>' +
-      BADGES.map(function(b){ return '<a href="' + (page === 'index.html' ? '' : 'index.html') + '#it-' + b[0] + '" data-it="' + b[0] + '" class="mx-chip-it"><span class="mx-ith">' + (ITI2[b[0]] || '') + '</span>' + b[1] + '</a>'; }).join('');
-    strip.innerHTML = html;
-    [].forEach(function(h){
-      var a = keep[h]; if (!a) return;
-      if (h === 'about.html' && !a.querySelector('svg')) a.insertAdjacentHTML('afterbegin', '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6M12 7.5v.5"/></svg>');
-      a.classList.add('mx-chip-ic'); strip.appendChild(a);
+  /* 2. Badges under the logo: Supporting Journalism, Advisory Council, Themes (drop-down sheet) */
+  var strip = d.querySelector('.mstrip-in'), stripNav = d.querySelector('.mstrip');
+  if (strip && stripNav) {
+    var THEMES = [['law','Law or policy changed'],['held','Officials held to account'],['inquiry','Inquiry or prosecution'],['corruption','Corruption exposed'],['public','Public mobilised'],['pressure','Political pressure'],['community','Communities served']];
+    var IC_SJ = "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M11 15h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 17\" /> <path d=\"m7 21 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9\" /> <path d=\"m2 16 6 6\" /> <circle cx=\"16\" cy=\"9\" r=\"2.9\" /> <circle cx=\"6\" cy=\"5\" r=\"3\" /></svg>", IC_AC = "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M18 21a8 8 0 0 0-16 0\" /> <circle cx=\"10\" cy=\"8\" r=\"5\" /> <path d=\"M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3\" /></svg>", IC_TH = "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect width=\"7\" height=\"7\" x=\"3\" y=\"3\" rx=\"1\" /> <rect width=\"7\" height=\"7\" x=\"14\" y=\"3\" rx=\"1\" /> <rect width=\"7\" height=\"7\" x=\"14\" y=\"14\" rx=\"1\" /> <rect width=\"7\" height=\"7\" x=\"3\" y=\"14\" rx=\"1\" /></svg>", IC_DN = "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m6 9 6 6 6-6\" /></svg>";
+    var base = page === 'index.html' ? '' : 'index.html';
+    strip.innerHTML =
+      '<a href="sustaining.html" class="mx-b"' + (page === 'sustaining.html' ? ' aria-current="page"' : '') + '><span class="mx-ith">' + IC_SJ + '</span>Supporting Journalism</a>' +
+      '<a href="about.html#advisory" class="mx-b"><span class="mx-ith">' + IC_AC + '</span>Advisory Council</a>' +
+      '<button type="button" class="mx-b mx-b-th" aria-expanded="false" aria-controls="mx-tsheet"><span class="mx-ith">' + IC_TH + '</span><span>Themes<span class="mx-dn">' + IC_DN + '</span></span></button>';
+    var sheet = d.createElement('div'); sheet.id = 'mx-tsheet'; sheet.className = 'mx-tsheet'; sheet.hidden = true;
+    sheet.innerHTML = '<p class="mx-tsheet-h">Browse by theme</p><ul>' + THEMES.map(function(t){ return '<li><a href="' + base + '#it-' + t[0] + '" data-it="' + t[0] + '"' + (page === 'index.html' && location.hash === '#it-' + t[0] ? ' aria-current="true"' : '') + '>' + t[1] + '</a></li>'; }).join('') + '</ul><a class="mx-tsheet-all" href="stories.html">All impact stories</a>';
+    stripNav.appendChild(sheet);
+    var scrim = d.createElement('div'); scrim.className = 'mx-scrim'; scrim.hidden = true; B.appendChild(scrim);
+    var tb = strip.querySelector('.mx-b-th');
+    var openT = function(o){ sheet.hidden = !o; scrim.hidden = !o; tb.setAttribute('aria-expanded', String(o)); if (o) requestAnimationFrame(function(){ sheet.classList.add('on'); }); else sheet.classList.remove('on'); };
+    tb.addEventListener('click', function(){ openT(sheet.hidden); });
+    scrim.addEventListener('click', function(){ openT(false); });
+    d.addEventListener('keydown', function(e){ if (e.key === 'Escape') openT(false); });
+    sheet.addEventListener('click', function(e){
+      var a = e.target.closest('a[data-it]'); if (!a) return;
+      sheet.querySelectorAll('a[data-it]').forEach(function(x){ x.removeAttribute('aria-current'); }); a.setAttribute('aria-current', 'true');
+      openT(false);
     });
   }
 

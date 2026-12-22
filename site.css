@@ -1307,3 +1307,41 @@ body.mx .mstrip a.mx-chip-ic svg{width:20px;height:20px}
 body.mx .mstrip a.mx-chip-it{padding:4px 16px 4px 4px!important}
 body.mx .mstrip a.mx-chip-it .ib-ico{display:block!important}
 }
+/* ===== Phone badges, redesign: three equal tiles + Themes drop-down sheet ===== */
+@media(max-width:639px){
+body.mx .mstrip{position:relative;z-index:46;background:#fff}
+body.mx .mstrip-in{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px!important;overflow:visible!important;padding:4px 16px 14px!important}
+body.mx .mstrip .mx-b{display:flex!important;flex-direction:column;align-items:center;justify-content:flex-start;gap:7px;min-height:0!important;padding:11px 6px 10px!important;border:1px solid #E4DED4!important;border-radius:16px!important;background:#fff!important;color:#1A1A1A!important;font:600 13.5px/1.2 Inter,system-ui,sans-serif!important;text-align:center;text-decoration:none;cursor:pointer;box-shadow:none!important;margin:0!important;white-space:normal!important;transition:background .15s}
+body.mx .mstrip .mx-b .mx-ith{width:40px;height:40px;background:#F3EEE6}
+body.mx .mstrip .mx-b .mx-ith svg{width:21px;height:21px}
+body.mx .mstrip .mx-b[aria-current="page"],body.mx .mstrip .mx-b[aria-expanded="true"]{background:#EEE8DE!important;border-color:#DDD5C8!important}
+body.mx .mstrip .mx-b[aria-current="page"] .mx-ith,body.mx .mstrip .mx-b[aria-expanded="true"] .mx-ith{background:#fff}
+.mx-b-th{position:relative}
+.mx-dn{display:inline-flex;vertical-align:-3px;margin-left:2px;transition:transform .2s}
+.mx-dn svg{width:15px;height:15px}
+.mx-b-th[aria-expanded="true"] .mx-dn{transform:rotate(180deg)}
+.mx-b-th{flex-direction:column}
+/* sheet */
+.mx-tsheet{position:absolute;left:12px;right:12px;top:calc(100% - 6px);z-index:47;background:#FBF8F3;border:1px solid #E7E0D5;border-radius:18px;box-shadow:0 18px 40px rgba(40,25,10,.16);padding:14px 8px 10px;opacity:0;transform:translateY(-8px);transition:opacity .18s ease,transform .18s ease}
+.mx-tsheet.on{opacity:1;transform:none}
+.mx-tsheet[hidden]{display:none!important}
+.mx-tsheet-h{margin:0 12px 6px;font:600 11.5px/1 Inter,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#8A8177}
+.mx-tsheet ul{list-style:none;margin:0;padding:0}
+.mx-tsheet li+li{border-top:1px solid #ECE5DA}
+.mx-tsheet li a{display:block;padding:14px 12px;border-radius:12px;font:500 17px/1.25 Inter,system-ui,sans-serif;color:#1A1A1A;text-decoration:none}
+.mx-tsheet li a[aria-current="true"]{background:#EEE8DE}
+.mx-tsheet li a:active{background:#EEE8DE}
+.mx-tsheet-all{display:block;margin:6px 12px 4px;padding-top:12px;border-top:1px solid #E2DACD;font:600 15px/1.3 Inter,system-ui,sans-serif;color:#1A1A1A;text-decoration:underline;text-underline-offset:3px}
+.mx-scrim{position:fixed;inset:0;z-index:40;background:rgba(40,25,10,.16)}
+.mx-scrim[hidden]{display:none}
+/* muted selected state in the bottom bar too */
+.mx-tabs-in a[aria-current="page"],.mx-menu-b[aria-expanded="true"]{background:#EEE8DE!important;color:#1A1A1A!important}
+#advisory{scroll-margin-top:20px}
+}
+@media(max-width:639px){body.mx .hd{position:relative;z-index:45}body.mx .mstrip{z-index:46}}
+@media(max-width:639px){
+body.mx .mstrip .mx-tsheet a{display:block!important;flex:none!important;border:0!important;background:none!important;box-shadow:none!important;min-height:0!important;margin:0!important;padding:14px 12px!important;border-radius:12px!important;font:500 17px/1.25 Inter,system-ui,sans-serif!important;color:#1A1A1A!important;white-space:normal!important;gap:0!important}
+body.mx .mstrip .mx-tsheet li a[aria-current="true"],body.mx .mstrip .mx-tsheet li a:active{background:#EEE8DE!important}
+body.mx .mstrip .mx-tsheet a.mx-tsheet-all{margin:6px 0 0!important;padding:14px 12px 6px!important;border-top:1px solid #E2DACD!important;border-radius:0!important;font-weight:600!important;font-size:15px!important;text-decoration:underline!important;text-underline-offset:3px}
+}
+@media(max-width:639px){body.mx .mstrip-in{align-items:stretch!important}body.mx .mstrip .mx-b{height:auto!important;align-self:stretch!important;justify-content:center!important}}
