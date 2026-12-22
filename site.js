@@ -185,3 +185,146 @@
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
+/* ===== App-style phone layout (≤639px only) ===== */
+(function(){
+  if (!window.matchMedia || !matchMedia('(max-width:639px)').matches) return;
+  var d = document, B = d.body;
+  B.classList.add('mx');
+  var esc = function(v){ return String(v == null ? '' : v).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
+  var page = (location.pathname.split('/').pop() || 'index.html');
+  if (page === '') page = 'index.html';
+  var IC = {
+    home:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z" fill="currentColor"/></svg>',
+    stories:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="14" height="16" rx="1.5"/><path d="M17 8h3v10.5a1.5 1.5 0 0 1-3 0z"/><path d="M6.5 8h7M6.5 12h7M6.5 16h4"/></svg>',
+    map:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>',
+    video:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="1.5"/><path d="M10 8.5v7l5.5-3.5z" fill="currentColor"/></svg>',
+    fund:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V10M9.5 21V10M14.5 21V10M19 21V10M2.5 10 12 4l9.5 6z"/></svg>',
+    search:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>',
+    back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg>',
+    share:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5"/><path d="M5 11v8.5A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V11"/></svg>',
+    print:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 3h10v4H7z"/><path d="M4 8h16a2 2 0 0 1 2 2v6h-4v-3H6v3H2v-6a2 2 0 0 1 2-2z"/><path d="M7 15h10v6H7z"/></svg>',
+    chev:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>'
+  };
+  var share = function(){
+    var t = d.title;
+    if (navigator.share) { navigator.share({ title: t, url: location.href }).catch(function(){}); }
+    else if (navigator.clipboard) { navigator.clipboard.writeText(location.href).then(function(){ toast('Link copied'); }); }
+  };
+  var toast = function(msg){
+    var t = d.createElement('div'); t.className = 'mx-toast'; t.textContent = msg; B.appendChild(t);
+    setTimeout(function(){ t.classList.add('on'); }, 10); setTimeout(function(){ t.classList.remove('on'); setTimeout(function(){ t.remove(); }, 300); }, 1600);
+  };
+
+  /* 1. Floating bottom tab bar on every page */
+  var tabs = [['index.html','Home','home'],['stories.html','Stories','stories'],['map.html','Map','map'],['video.html','Video','video'],['sustaining.html','Funding','fund']];
+  var isStory = /^story-/.test(page);
+  var cur = isStory ? 'stories.html' : page;
+  var bar = d.createElement('nav'); bar.className = 'mx-tabs'; bar.setAttribute('aria-label','Main');
+  bar.innerHTML = '<div class="mx-tabs-in">' + tabs.map(function(t){
+    return '<a href="' + t[0] + '"' + (cur === t[0] ? ' aria-current="page"' : '') + '>' + IC[t[2]] + '<span>' + t[1] + '</span></a>';
+  }).join('') + '</div><a class="mx-search" href="stories.html#search" aria-label="Search stories">' + IC.search + '</a>';
+  B.appendChild(bar);
+  if (page === 'index.html') bar.querySelector('a[href="index.html"]').addEventListener('click', function(e){ e.preventDefault(); scrollTo({ top: 0, behavior: 'smooth' }); });
+  if (page === 'stories.html' && location.hash === '#search') { setTimeout(function(){ var i = d.getElementById('story-search'); if (i) { i.scrollIntoView({ block: 'center' }); i.focus(); } }, 300); }
+
+  /* 2. Section chips with round thumbnails */
+  var TH = { 'sustaining.html':'assets/jm-quill.png', 'local.html':'assets/bickershaw.jpg', 'national.html':'assets/girlsingreen.jpg', 'international.html':'assets/ghana-fourthestate.jpg', 'stories.html':'assets/elpais-vatican.jpg', 'manifesto.html':'assets/283c5fea6d85f231.jpg', 'about.html':'assets/jm-quill.png', 'video.html':'assets/phages-xray.jpg' };
+  d.querySelectorAll('.mstrip a').forEach(function(a){
+    var h = a.getAttribute('href'), src = TH[h];
+    if (a.querySelector('svg')) { a.classList.add('mx-chip-ic'); return; }
+    if (src) a.insertAdjacentHTML('afterbegin', '<img class="mx-th" src="' + src + '" alt="" loading="lazy">');
+  });
+
+  /* 3. Homepage */
+  var data = window.JM_STORIES;
+  if (page === 'index.html' && data && data.length) {
+    var real = function(s){ return s.img && s.img.indexOf('story-a.jpg') < 0 && s.img.indexOf('story-b.jpg') < 0; };
+    var bits = function(s){ var p = s.meta.split(' · '); return { year: p[p.length - 1], country: p[p.length - 2] || '', outlet: p.slice(0, -2).join(' · ') }; };
+    var IT = { law:'Law or policy changed', held:'Officials held to account', inquiry:'Inquiry or prosecution', corruption:'Corruption exposed', public:'Public mobilised', pressure:'Political pressure', community:'Communities served' };
+    var pic = function(s, cls){
+      if (real(s)) return '<img class="' + cls + (s.fit === 'contain' ? ' mx-contain' : '') + '" src="' + esc(s.img) + '" alt="" loading="lazy"' + (s.pos ? ' style="object-position:' + esc(s.pos) + '"' : '') + '>';
+      var lg = (s.pubs || []).filter(function(p){ return p.logo; })[0];
+      return '<span class="' + cls + ' mx-tile">' + (lg ? '<img src="' + esc(lg.logo) + '" alt="">' : '<b>' + esc(bits(s).outlet) + '</b>') + '</span>';
+    };
+    var logos = function(s){ return (s.pubs || []).map(function(p){ return p.logo ? '<img src="' + esc(p.logo) + '" alt="' + esc(p.name) + '">' : '<span>' + esc(p.name) + '</span>'; }).join(''); };
+    var feat = data.filter(function(s){ return s.featured; })[0] || data[0];
+    var b = bits(feat);
+    var hero = '<section class="mx-sec"><p class="mx-lab mx-red">Featured impact</p>' +
+      '<a class="mx-hero" href="' + esc(feat.href) + '">' + pic(feat, 'mx-hero-img') + '</a>' +
+      '<h2 class="mx-hero-t"><a href="' + esc(feat.href) + '">' + esc(feat.ih || feat.title) + '</a></h2>' +
+      '<div class="mx-by"><span>By</span>' + logos(feat) + '</div>' +
+      '<p class="mx-deck">' + esc(feat.title) + '</p>' +
+      '<p class="mx-meta">' + esc(b.country) + ' · ' + esc(b.year) + ((feat.it || []).length ? ' · ' + esc(IT[feat.it[0]]) : '') + '</p></section>';
+    var sq = function(s){ var x = bits(s); return '<a class="mx-sq" href="' + esc(s.href) + '">' + pic(s, 'mx-sq-img') + (s.video ? '<span class="mx-play" aria-hidden="true"></span>' : '') + '<span class="mx-sq-t">' + esc(s.ih || s.title) + '</span><span class="mx-sq-m">' + esc(x.country) + ' · ' + esc(x.year) + '</span></a>'; };
+    var wide = function(s){ var x = bits(s); return '<a class="mx-wc" href="' + esc(s.href) + '">' + pic(s, 'mx-wc-img') + (s.video ? '<span class="mx-play" aria-hidden="true"></span>' : '') + '<span class="mx-wc-t">' + esc(s.ih || s.title) + '</span><span class="mx-wc-o">' + esc(x.outlet) + '</span><span class="mx-wc-m">' + esc(x.country) + ' · ' + esc(x.year) + '</span></a>'; };
+    var rest = data.filter(function(s){ return s !== feat; });
+    var latest = '<section class="mx-sec mx-latest"><a class="mx-lab mx-lab-link" href="stories.html">Latest ' + IC.chev + '</a><div class="mx-row">' + rest.slice(0, 8).map(sq).join('') + '</div></section>';
+    var pkg = '<section class="mx-sec mx-pkg"><p class="mx-lab">Supporting journalism</p><a class="mx-pkg-a" href="sustaining.html"><span class="mx-pkg-h">How independent journalism is being funded around the world</span><img src="assets/bickershaw.jpg" alt="" loading="lazy"></a>' +
+      '<p class="mx-pkg-s">Investment funds, philanthropy, platform payments and reader revenue: the models keeping newsrooms alive.</p>' +
+      '<a class="mx-more" href="sustaining.html"><span>Read more</span>Explore the funding models</a></section>';
+    var SH = [['law','Laws Changed'],['held','Held to Account'],['inquiry','Inquiries and Prosecutions'],['corruption','Corruption Exposed'],['pressure','Political Pressure'],['community','Communities Served']];
+    var shelves = SH.map(function(z){
+      var l = data.filter(function(s){ return (s.it || []).indexOf(z[0]) >= 0; });
+      if (l.length < 2) return '';
+      return '<section class="mx-shelf"><h2 class="mx-sh">' + z[1] + '</h2><div class="mx-row">' + l.map(wide).join('') + '</div></section>';
+    }).join('');
+    var all = '<a class="mx-all" href="stories.html">See all impact stories ' + IC.chev + '</a>';
+    var box = d.createElement('div'); box.id = 'mhome'; box.className = 'wrap'; box.innerHTML = hero + latest + pkg + shelves + all;
+    var anchor = d.querySelector('.msust') || d.querySelector('.hcards-band');
+    if (anchor) anchor.insertAdjacentElement('afterend', box);
+    var dots = d.querySelector('.hcards-dots'); if (dots) { var band = d.querySelector('.hcards-band'); if (band) band.appendChild(dots); }
+  }
+
+  /* 4. Story pages */
+  var art = d.querySelector('article');
+  var head = art && art.querySelector('.st-head');
+  if (isStory && head) {
+    B.classList.add('mx-story');
+    var h1 = head.querySelector('h1');
+    var media = head.nextElementSibling && head.nextElementSibling.nextElementSibling;
+    if (media && !media.querySelector('figure, img, .vposter')) media = null;
+    var top = d.createElement('div'); top.className = 'mx-top';
+    if (media) { top.appendChild(media); media.classList.add('mx-media'); }
+    var phl = media && media.querySelector('img.st-ph-lead, img[src*="jm-placeholder"]');
+    if (phl) { var pb = head.querySelector('.pubs'); var tile = d.createElement('div'); tile.className = 'mx-lead-tile'; if (pb) [].slice.call(pb.querySelectorAll('img')).forEach(function(i){ tile.appendChild(i.cloneNode(true)); }); phl.replaceWith(tile); }
+    var back = function(){ if (history.length > 1 && d.referrer && d.referrer.indexOf(location.host) >= 0) history.back(); else location.href = 'index.html'; };
+    top.insertAdjacentHTML('beforeend', '<button type="button" class="mx-fab mx-back" aria-label="Back">' + IC.back + '</button><div class="mx-pill"><a href="#impact" aria-label="Jump to the impact"><span class="mx-pill-n">Impact</span></a><button type="button" class="mx-sh-b" aria-label="Share">' + IC.share + '</button></div>');
+    art.insertBefore(top, head);
+    // facts
+    var kick = [].slice.call(head.querySelectorAll('p')).filter(function(p){ return / · /.test(p.textContent) && p.textContent.length < 80; })[0];
+    var kb = kick ? kick.textContent.split(' · ') : [];
+    var chips = [].slice.call(d.querySelectorAll('.ibox .ib-chip')).map(function(c){ return c.textContent.trim(); });
+    var FL = { 'Australia':'au','Canada':'ca','Germany':'de','Ghana':'gh','Ireland':'ie','Israel':'il','Netherlands':'nl','Portugal':'pt','South Africa':'za','Spain':'es','United Kingdom':'gb','United States':'us' };
+    var country = kb[1] || '', cc = FL[country];
+    var pubs = head.querySelector('.pubs');
+    if (kick) kick.classList.add('mx-hide'); if (pubs) pubs.classList.add('mx-hide'); var crumbs = head.querySelector('nav'); if (crumbs) crumbs.classList.add('mx-hide');
+    var facts = d.createElement('div'); facts.className = 'mx-facts';
+    facts.innerHTML = (pubs ? '<div class="mx-by mx-by-s"><span>By</span></div>' : '') +
+      '<dl class="mx-dl">' +
+      (country ? '<dt>Where</dt><dd>' + (cc ? '<span class="fi fi-' + cc + ' mx-flag"></span>' : '') + esc(country) + '</dd>' : '') +
+      (kb[2] ? '<dt>When</dt><dd>' + esc(kb[2]) + '</dd>' : '') +
+      (chips.length ? '<dt>Impact</dt><dd>' + chips.map(esc).join('<br>') + '</dd>' : '') +
+      (kb[0] ? '<dt>Theme</dt><dd>' + esc(kb[0]) + '</dd>' : '') + '</dl>' +
+      '<div class="mx-acts"><a class="mx-cta" href="#impact">See what changed</a><button type="button" class="mx-circ mx-sh-b" aria-label="Share">' + IC.share + '</button><button type="button" class="mx-circ mx-print" aria-label="Print">' + IC.print + '</button></div>';
+    if (h1) h1.insertAdjacentElement('afterend', facts);
+    if (pubs) { var by = facts.querySelector('.mx-by'); [].slice.call(pubs.querySelectorAll('img')).forEach(function(i){ by.appendChild(i.cloneNode(true)); }); }
+    // deck with Read more
+    var deck = facts.nextElementSibling;
+    if (deck && deck.tagName === 'P' && deck.textContent.length > 160) {
+      deck.classList.add('mx-clamp');
+      var rm = d.createElement('button'); rm.type = 'button'; rm.className = 'mx-rm'; rm.textContent = 'Read more';
+      rm.addEventListener('click', function(){ deck.classList.remove('mx-clamp'); rm.remove(); });
+      deck.insertAdjacentElement('afterend', rm);
+    }
+    // sticky compact bar
+    var sb = d.createElement('div'); sb.className = 'mx-sbar'; sb.setAttribute('aria-hidden', 'true');
+    sb.innerHTML = '<button type="button" class="mx-fab mx-back" tabindex="-1" aria-label="Back">' + IC.back + '</button><span class="mx-sbar-t">' + esc(h1 ? h1.textContent : d.title) + '</span><button type="button" class="mx-fab mx-sh-b" tabindex="-1" aria-label="Share">' + IC.share + '</button>';
+    B.appendChild(sb);
+    var on = false;
+    var chk = function(){ var y = h1 ? h1.getBoundingClientRect().bottom : 0; var s = y < 40; if (s !== on) { on = s; sb.classList.toggle('on', s); } };
+    addEventListener('scroll', chk, { passive: true }); chk();
+    d.querySelectorAll('.mx-back').forEach(function(x){ x.addEventListener('click', back); });
+    d.querySelectorAll('.mx-sh-b').forEach(function(x){ x.addEventListener('click', share); });
+    d.querySelectorAll('.mx-print').forEach(function(x){ x.addEventListener('click', function(){ print(); }); });
+  }
+})();
