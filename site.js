@@ -242,14 +242,29 @@
   var acts = d.querySelector('.hd-actions');
   if (acts && !acts.querySelector('.mx-hsearch')) acts.insertAdjacentHTML('afterbegin', '<a class="mx-hsearch" href="stories.html#search" aria-label="Search stories">' + IC.search + '</a>');
 
-  /* 2. Section chips with round thumbnails */
-  var TH = { 'local.html':'assets/bickershaw.jpg', 'national.html':'assets/girlsingreen.jpg', 'international.html':'assets/ghana-fourthestate.jpg', 'stories.html':'assets/elpais-vatican.jpg', 'manifesto.html':'assets/283c5fea6d85f231.jpg', 'video.html':'assets/phages-xray.jpg' };
-  d.querySelectorAll('.mstrip a').forEach(function(a){
-    var h = a.getAttribute('href'), src = TH[h];
-    if (a.querySelector('svg')) { a.classList.add('mx-chip-ic'); return; }
-    if (src) a.insertAdjacentHTML('afterbegin', '<img class="mx-th" src="' + src + '" alt="" loading="lazy">');
-    else if (h === 'about.html') { a.classList.add('mx-chip-ic'); a.insertAdjacentHTML('afterbegin', '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6M12 7.5v.5"/></svg>'); }
-  });
+  /* 2. Badges under the logo: Supporting Journalism, the seven impact types, then Map, Video, About us */
+  var strip = d.querySelector('.mstrip-in');
+  if (strip) {
+    var keep = {};
+    [].slice.call(strip.querySelectorAll('a')).forEach(function(a){ keep[a.getAttribute('href')] = a; });
+    var BADGES = [
+      ['law','Law or policy changed','assets/ctmirror-towing.jpg'],
+      ['held','Officials held to account','assets/girlsingreen.jpg'],
+      ['inquiry','Inquiry or prosecution','assets/elpais-vatican.jpg'],
+      ['corruption','Corruption exposed','assets/ghana-fourthestate.jpg'],
+      ['public','Public mobilised','assets/283c5fea6d85f231.jpg'],
+      ['pressure','Political pressure','assets/haaretz-warning.jpg'],
+      ['community','Communities served','assets/onderwereld.jpg']
+    ];
+    var html = '<a href="sustaining.html" class="mx-chip-ic mx-chip-sj"' + (page === 'sustaining.html' ? ' aria-current="page"' : '') + '>' + IC.fund + 'Supporting Journalism</a>' +
+      BADGES.map(function(b){ return '<a href="' + (page === 'index.html' ? '' : 'index.html') + '#it-' + b[0] + '" data-it="' + b[0] + '"><img class="mx-th" src="' + b[2] + '" alt="" loading="lazy">' + b[1] + '</a>'; }).join('');
+    strip.innerHTML = html;
+    ['map.html','video.html','about.html'].forEach(function(h){
+      var a = keep[h]; if (!a) return;
+      if (h === 'about.html' && !a.querySelector('svg')) a.insertAdjacentHTML('afterbegin', '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6M12 7.5v.5"/></svg>');
+      a.classList.add('mx-chip-ic'); strip.appendChild(a);
+    });
+  }
 
   /* 3. Homepage */
   var data = window.JM_STORIES;
@@ -276,11 +291,11 @@
     var rest = data.filter(function(s){ return s !== feat; });
     var latest = '<section class="mx-sec mx-latest"><a class="mx-lab mx-lab-link" href="stories.html">Latest ' + IC.chev + '</a><div class="mx-row">' + rest.slice(0, 8).map(sq).join('') + '</div></section>';
     var pkg = '';
-    var SH = [['law','Laws Changed'],['held','Held to Account'],['inquiry','Inquiries and Prosecutions'],['corruption','Corruption Exposed'],['pressure','Political Pressure'],['community','Communities Served']];
+    var SH = [['law','Law or Policy Changed'],['held','Officials Held to Account'],['inquiry','Inquiry or Prosecution'],['corruption','Corruption Exposed'],['public','Public Mobilised'],['pressure','Political Pressure'],['community','Communities Served']];
     var shelves = SH.map(function(z){
       var l = data.filter(function(s){ return (s.it || []).indexOf(z[0]) >= 0; });
-      if (l.length < 2) return '';
-      return '<section class="mx-shelf"><h2 class="mx-sh">' + z[1] + '</h2><div class="mx-row">' + l.map(wide).join('') + '</div></section>';
+      if (!l.length) return '';
+      return '<section class="mx-shelf" id="it-' + z[0] + '"><h2 class="mx-sh">' + z[1] + '</h2><div class="mx-row">' + l.map(wide).join('') + '</div></section>';
     }).join('');
     var all = '<a class="mx-all" href="stories.html">See all impact stories ' + IC.chev + '</a>';
     var box = d.createElement('div'); box.id = 'mhome'; box.className = 'wrap'; box.innerHTML = hero + latest + pkg + shelves + all;
