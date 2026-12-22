@@ -262,7 +262,7 @@
     var base = page === 'index.html' ? '' : 'index.html';
     strip.innerHTML =
       '<a href="sustaining.html" class="mx-b"' + (page === 'sustaining.html' ? ' aria-current="page"' : '') + '><span class="mx-ith">' + IC_SJ + '</span>Supporting Journalism</a>' +
-      '<a href="about.html#advisory" class="mx-b"><span class="mx-ith">' + IC_AC + '</span>Advisory Council</a>' +
+      '<a href="advisory.html" class="mx-b"' + (page === 'advisory.html' ? ' aria-current="page"' : '') + '><span class="mx-ith">' + IC_AC + '</span>Advisory Council</a>' +
       '<button type="button" class="mx-b mx-b-th" aria-expanded="false" aria-controls="mx-tsheet"><span class="mx-ith">' + IC_TH + '</span><span>Themes<span class="mx-dn">' + IC_DN + '</span></span></button>';
     var sheet = d.createElement('div'); sheet.id = 'mx-tsheet'; sheet.className = 'mx-tsheet'; sheet.hidden = true;
     sheet.innerHTML = '<p class="mx-tsheet-h">Browse by theme</p><ul>' + THEMES.map(function(t){ return '<li><a href="' + base + '#it-' + t[0] + '" data-it="' + t[0] + '"' + (page === 'index.html' && location.hash === '#it-' + t[0] ? ' aria-current="true"' : '') + '>' + t[1] + '</a></li>'; }).join('') + '</ul><a class="mx-tsheet-all" href="stories.html">All impact stories</a>';
