@@ -50,8 +50,7 @@
     const art = (s, cls) => {
     const real = s.img && s.img.indexOf('story-a.jpg') < 0 && s.img.indexOf('story-b.jpg') < 0;
     if (real) return `<img class="${cls}${s.fit === 'full' ? ' st-full' : s.fit === 'contain' ? ' st-contain' : ''}" src="${s.img}" alt="${s.alt}"${s.pos ? ` style="object-position:${s.pos}"` : ''}>`;
-    const lg = (s.pubs || []).filter((p) => p.logo)[0];
-    return `<span class="${cls} st-ph ph-tile">${lg ? `<img src="${lg.logo}" alt="">` : ''}</span>`;
+    return `<img class="${cls} st-ph" src="assets/jm-placeholder.jpg" alt="">`;
   };
   const feedEl = document.getElementById('xcards');
   const data = window.JM_STORIES;
@@ -289,8 +288,7 @@
     var IT = { law:'Law or policy changed', held:'Officials held to account', inquiry:'Inquiry or prosecution', corruption:'Corruption exposed', public:'Public mobilised', pressure:'Political pressure', community:'Communities served' };
     var pic = function(s, cls){
       if (real(s)) return '<img class="' + cls + (s.fit === 'contain' ? ' mx-contain' : '') + '" src="' + esc(s.img) + '" alt="" loading="lazy"' + (s.pos ? ' style="object-position:' + esc(s.pos) + '"' : '') + '>';
-      var lg = (s.pubs || []).filter(function(p){ return p.logo; })[0];
-      return '<span class="' + cls + ' mx-tile">' + (lg ? '<img src="' + esc(lg.logo) + '" alt="">' : '<b>' + esc(bits(s).outlet) + '</b>') + '</span>';
+      return '<img class="' + cls + ' mx-ph" src="assets/jm-placeholder.jpg" alt="" loading="lazy">';
     };
     var logos = function(s){ return (s.pubs || []).map(function(p){ return p.logo ? '<img src="' + esc(p.logo) + '" alt="' + esc(p.name) + '">' : '<span>' + esc(p.name) + '</span>'; }).join(''); };
     var FLC = { 'Australia':'au','Canada':'ca','Germany':'de','Ghana':'gh','Ireland':'ie','Israel':'il','Netherlands':'nl','Portugal':'pt','South Africa':'za','Spain':'es','United Kingdom':'gb','United States':'us' };
@@ -331,11 +329,10 @@
     B.classList.add('mx-story');
     var h1 = head.querySelector('h1');
     var media = head.nextElementSibling && head.nextElementSibling.nextElementSibling;
-    if (media && !media.querySelector('figure, img, .vposter')) media = null;
+    if (media && !media.querySelector('figure, img, .vposter, .ph-lead')) media = null;
     var top = d.createElement('div'); top.className = 'mx-top';
     if (media) { top.appendChild(media); media.classList.add('mx-media'); }
     var phl = media && media.querySelector('.st-ph-lead');
-    if (phl) { var pb = head.querySelector('.pubs'); var tile = d.createElement('div'); tile.className = 'mx-lead-tile'; if (pb) [].slice.call(pb.querySelectorAll('img')).forEach(function(i){ tile.appendChild(i.cloneNode(true)); }); phl.replaceWith(tile); }
     var back = function(){ if (history.length > 1 && d.referrer && d.referrer.indexOf(location.host) >= 0) history.back(); else location.href = 'index.html'; };
     top.insertAdjacentHTML('beforeend', '<button type="button" class="mx-fab mx-back" aria-label="Back">' + IC.back + '</button><div class="mx-pill"><a href="#impact" aria-label="Jump to the impact"><span class="mx-pill-n">Impact</span></a><button type="button" class="mx-sh-b" aria-label="Share">' + IC.share + '</button></div>');
     art.insertBefore(top, head);
@@ -380,7 +377,6 @@
 
 /* Stories without a photo: show the outlet's logo on a soft tile (all screen sizes) */
 (function(){
-  var t = document.querySelector('.ph-lead'); if (!t || t.children.length) return;
-  var p = document.querySelector('.st-head .pubs');
-  if (p) [].slice.call(p.querySelectorAll('img')).forEach(function(i){ t.appendChild(i.cloneNode(true)); });
+  var t = document.querySelector('.ph-lead'); if (!t) return;
+  var im = document.createElement('img'); im.src = 'assets/jm-placeholder.jpg'; im.alt = ''; im.className = 'st-ph-lead ph-lead-img'; t.replaceWith(im);
 })();
