@@ -251,7 +251,7 @@
     var logos = function(s){ return (s.pubs || []).map(function(p){ return p.logo ? '<img src="' + esc(p.logo) + '" alt="' + esc(p.name) + '">' : '<span>' + esc(p.name) + '</span>'; }).join(''); };
     var feat = data.filter(function(s){ return s.featured; })[0] || data[0];
     var b = bits(feat);
-    var hero = '<section class="mx-sec"><p class="mx-lab mx-red">Featured impact</p>' +
+    var hero = '<section class="mx-sec"><p class="mx-lab mx-red">Featured story</p>' +
       '<a class="mx-hero" href="' + esc(feat.href) + '">' + pic(feat, 'mx-hero-img') + '</a>' +
       '<h2 class="mx-hero-t"><a href="' + esc(feat.href) + '">' + esc(feat.ih || feat.title) + '</a></h2>' +
       '<div class="mx-by"><span>By</span>' + logos(feat) + '</div>' +
