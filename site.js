@@ -50,7 +50,8 @@
     const art = (s, cls) => {
     const real = s.img && s.img.indexOf('story-a.jpg') < 0 && s.img.indexOf('story-b.jpg') < 0;
     if (real) return `<img class="${cls}${s.fit === 'full' ? ' st-full' : s.fit === 'contain' ? ' st-contain' : ''}" src="${s.img}" alt="${s.alt}"${s.pos ? ` style="object-position:${s.pos}"` : ''}>`;
-    return `<img class="${cls} st-ph" src="assets/jm-placeholder.jpg" alt="">`;
+    const lg = (s.pubs || []).filter((p) => p.logo)[0];
+    return `<span class="${cls} st-ph ph-tile">${lg ? `<img src="${lg.logo}" alt="">` : ''}</span>`;
   };
   const feedEl = document.getElementById('xcards');
   const data = window.JM_STORIES;
@@ -228,11 +229,12 @@
   if (page === 'stories.html' && location.hash === '#search') { setTimeout(function(){ var i = d.getElementById('story-search'); if (i) { i.scrollIntoView({ block: 'center' }); i.focus(); } }, 300); }
 
   /* 2. Section chips with round thumbnails */
-  var TH = { 'sustaining.html':'assets/jm-quill.png', 'local.html':'assets/bickershaw.jpg', 'national.html':'assets/girlsingreen.jpg', 'international.html':'assets/ghana-fourthestate.jpg', 'stories.html':'assets/elpais-vatican.jpg', 'manifesto.html':'assets/283c5fea6d85f231.jpg', 'about.html':'assets/jm-quill.png', 'video.html':'assets/phages-xray.jpg' };
+  var TH = { 'local.html':'assets/bickershaw.jpg', 'national.html':'assets/girlsingreen.jpg', 'international.html':'assets/ghana-fourthestate.jpg', 'stories.html':'assets/elpais-vatican.jpg', 'manifesto.html':'assets/283c5fea6d85f231.jpg', 'video.html':'assets/phages-xray.jpg' };
   d.querySelectorAll('.mstrip a').forEach(function(a){
     var h = a.getAttribute('href'), src = TH[h];
     if (a.querySelector('svg')) { a.classList.add('mx-chip-ic'); return; }
     if (src) a.insertAdjacentHTML('afterbegin', '<img class="mx-th" src="' + src + '" alt="" loading="lazy">');
+    else if (h === 'about.html') { a.classList.add('mx-chip-ic'); a.insertAdjacentHTML('afterbegin', '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6M12 7.5v.5"/></svg>'); }
   });
 
   /* 3. Homepage */
@@ -285,7 +287,7 @@
     if (media && !media.querySelector('figure, img, .vposter')) media = null;
     var top = d.createElement('div'); top.className = 'mx-top';
     if (media) { top.appendChild(media); media.classList.add('mx-media'); }
-    var phl = media && media.querySelector('img.st-ph-lead, img[src*="jm-placeholder"]');
+    var phl = media && media.querySelector('.st-ph-lead');
     if (phl) { var pb = head.querySelector('.pubs'); var tile = d.createElement('div'); tile.className = 'mx-lead-tile'; if (pb) [].slice.call(pb.querySelectorAll('img')).forEach(function(i){ tile.appendChild(i.cloneNode(true)); }); phl.replaceWith(tile); }
     var back = function(){ if (history.length > 1 && d.referrer && d.referrer.indexOf(location.host) >= 0) history.back(); else location.href = 'index.html'; };
     top.insertAdjacentHTML('beforeend', '<button type="button" class="mx-fab mx-back" aria-label="Back">' + IC.back + '</button><div class="mx-pill"><a href="#impact" aria-label="Jump to the impact"><span class="mx-pill-n">Impact</span></a><button type="button" class="mx-sh-b" aria-label="Share">' + IC.share + '</button></div>');
@@ -327,4 +329,11 @@
     d.querySelectorAll('.mx-sh-b').forEach(function(x){ x.addEventListener('click', share); });
     d.querySelectorAll('.mx-print').forEach(function(x){ x.addEventListener('click', function(){ print(); }); });
   }
+})();
+
+/* Stories without a photo: show the outlet's logo on a soft tile (all screen sizes) */
+(function(){
+  var t = document.querySelector('.ph-lead'); if (!t || t.children.length) return;
+  var p = document.querySelector('.st-head .pubs');
+  if (p) [].slice.call(p.querySelectorAll('img')).forEach(function(i){ t.appendChild(i.cloneNode(true)); });
 })();
