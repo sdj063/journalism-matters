@@ -1444,3 +1444,7 @@ body.mx .mstrip .mx-b-th>span:last-child{display:inline-flex;align-items:center;
 .mx-wc .mx-wc-t,.mx-sq .mx-sq-t{margin-top:8px}
 }
 @media(max-width:639px){.mx-fl{display:inline-block;width:18px;height:13px;margin-right:6px;vertical-align:-1px;border-radius:2px;background-size:cover;background-position:center;box-shadow:0 0 0 .5px rgba(0,0,0,.15)}.mx-sq-m,.mx-wc-m,.mx-meta{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
+/* Old Journalism Matters placeholder for stories without a photo */
+.ph-lead-img{display:block;width:100%;aspect-ratio:21/9;object-fit:cover;background:#F0EFEC}
+.mx-ph{object-fit:cover!important;background:#F0EFEC}
+@media(max-width:639px){.mc-img:has(.st-ph),.tc-img:has(.st-ph){display:block!important}.ph-lead-img{aspect-ratio:3/2}}
