@@ -271,7 +271,7 @@
     var html = '<a href="sustaining.html" class="mx-chip-ic mx-chip-sj"' + (page === 'sustaining.html' ? ' aria-current="page"' : '') + '>' + IC.fund + 'Supporting Journalism</a>' +
       BADGES.map(function(b){ return '<a href="' + (page === 'index.html' ? '' : 'index.html') + '#it-' + b[0] + '" data-it="' + b[0] + '"><img class="mx-th" src="' + b[2] + '" alt="" loading="lazy">' + b[1] + '</a>'; }).join('');
     strip.innerHTML = html;
-    ['map.html'].forEach(function(h){
+    [].forEach(function(h){
       var a = keep[h]; if (!a) return;
       if (h === 'about.html' && !a.querySelector('svg')) a.insertAdjacentHTML('afterbegin', '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6M12 7.5v.5"/></svg>');
       a.classList.add('mx-chip-ic'); strip.appendChild(a);
