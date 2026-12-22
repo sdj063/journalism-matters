@@ -1370,3 +1370,4 @@ body.mx .mstrip .mx-b .mx-ith svg{width:20px;height:20px}
 body.mx .mstrip .mx-b-th>span:last-child{display:inline-flex;align-items:center;gap:2px}
 .mx-tsheet{top:calc(100% - 8px)}
 }
+@media(max-width:639px){body.mx .mstrip .mx-b .mx-ith{display:none!important}body.mx .mstrip .mx-b{padding:4px 18px!important;gap:4px!important}}
