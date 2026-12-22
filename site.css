@@ -1287,3 +1287,11 @@ body.mx .menu-btn{display:none!important}
 #mnav.mx-sheet .mlab{margin-top:18px}
 body.mx-locked{overflow:hidden}
 }
+/* Option 1: flat full-width bar flush with the bottom edge */
+@media(max-width:639px){
+body.mx{padding-bottom:calc(74px + env(safe-area-inset-bottom))!important}
+.mx-tabs{left:0!important;right:0!important;bottom:0!important;display:block!important}
+.mx-tabs-in{border-radius:0!important;border:0!important;border-top:1px solid rgba(0,0,0,.1)!important;box-shadow:0 -2px 12px rgba(0,0,0,.05)!important;padding:6px 8px calc(6px + env(safe-area-inset-bottom))!important;background:rgba(255,255,255,.94)!important}
+.mx-tabs-in a,.mx-menu-b{border-radius:14px!important;padding:8px 0 7px!important}
+.mx-toast{bottom:90px}
+}
