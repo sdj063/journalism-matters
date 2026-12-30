@@ -229,7 +229,8 @@
 
   /* 1. Bottom tab bar on every page (Guardian-style single bar) */
   IC.menu = "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 5h16\" /> <path d=\"M4 12h16\" /> <path d=\"M4 19h16\" /></svg>";
-  var tabs = [['index.html','Home','home'],['stories.html','Stories','stories'],['map.html','Map','map'],['video.html','Video','video']];
+  IC.landmark = "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M10 18v-7\" /> <path d=\"M11.119 2.205a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949z\" /> <path d=\"M14 18v-7\" /> <path d=\"M18 18v-7\" /> <path d=\"M3 22h18\" /> <path d=\"M6 18v-7\" /></svg>";
+  var tabs = [['index.html','Home','home'],['stories.html','Stories','stories'],['landmarks.html','Landmarks','landmark'],['map.html','Map','map'],['video.html','Video','video']];
   var isStory = /^story-/.test(page);
   var cur = isStory ? 'stories.html' : page;
   var bar = d.createElement('nav'); bar.className = 'mx-tabs'; bar.setAttribute('aria-label','Main');
