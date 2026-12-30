@@ -1535,3 +1535,8 @@ body.mx .mstrip .mx-b-th>span:last-child{display:inline-flex;align-items:center;
 @media(max-width:767px){.lmt-row{grid-template-columns:repeat(3,76vw)!important;overflow-x:auto}.lmt .lm-mast{aspect-ratio:auto;min-height:200px}}
 @media(max-width:639px){.mx-lmt .lmt-h{font-size:27px}}
 @media(max-width:639px){.mx-lmt .lmt-row{margin:0!important;padding:0!important;grid-template-columns:repeat(3,78vw)!important;gap:14px}}
+/* six tabs: tighten so "Landmarks" fits at 360px */
+.mx-tabs-in a,.mx-menu-b{font-size:11px!important;letter-spacing:-.01em}
+.mx-tabs-in a svg,.mx-menu-b svg{width:23px!important;height:23px!important}
+@media(max-width:374px){.mx-tabs-in{padding-left:4px!important;padding-right:4px!important}.mx-tabs-in a,.mx-menu-b{font-size:10.5px!important}}
+.navtab+.navtab{margin-left:-6px}
