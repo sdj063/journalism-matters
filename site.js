@@ -59,7 +59,7 @@
     const pubs = (s) => `<div class="mc-pubs">${(s.pubs || []).map((p) => p.logo ? `<img class="mc-logo" src="${esc(p.logo)}" alt="${esc(p.name)}" style="--lf:${p.lf || 1}">` : `<span class="mc-pub">${esc(p.name)}</span>`).join('')}</div>`;
     const IT = { law: 'Law or policy changed', held: 'Officials held to account', inquiry: 'Inquiry or prosecution', corruption: 'Corruption exposed', public: 'Public mobilised', pressure: 'Political pressure', community: 'Communities served' };
     const ITI = {"law": "<svg class=\"ib-ico\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3v18M7 21h10M4 7h16\"/><path d=\"M4 7l-2.5 6.5a2.6 2.6 0 0 0 5 0L4 7zM20 7l-2.5 6.5a2.6 2.6 0 0 0 5 0L20 7z\"/></svg>", "held": "<svg class=\"ib-ico\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"9\" cy=\"7\" r=\"3.5\"/><path d=\"M2.5 20.5v-1a6.5 6.5 0 0 1 13 0v1\"/><path d=\"M16.5 11.5h6\"/></svg>", "inquiry": "<svg class=\"ib-ico\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M13.5 2.5l8 8-3 3-8-8z\"/><path d=\"M11.5 10.5l-8 8\"/><path d=\"M12 21.5h9.5\"/></svg>", "corruption": "<svg class=\"ib-ico\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"2\" y=\"6\" width=\"20\" height=\"12\" rx=\"1\"/><circle cx=\"12\" cy=\"12\" r=\"2.6\"/><path d=\"M6 10v4M18 10v4\"/></svg>", "public": "<svg class=\"ib-ico\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 10v4h4l8 5V5l-8 5H3z\"/><path d=\"M18.5 9a4 4 0 0 1 0 6\"/></svg>", "pressure": "<svg class=\"ib-ico\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3l9 5H3z\"/><path d=\"M4 10h16M6 10v8M10 10v8M14 10v8M18 10v8M3 21h18M4 18h16\"/></svg>", "community": "<svg class=\"ib-ico\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 11l6-5 6 5v9.5H3z\"/><path d=\"M15 9l3-2.5L21 9v11.5h-6\"/><path d=\"M7.5 20.5v-4h3v4\"/></svg>"};
-    const ihead = (s, big) => `<div class="ih${big ? ' ih-big' : ''}"><div class="ih-chips">${(s.it || []).map((t) => `<span class="ib-chip ib-${t}">${ITI[t]}<span>${IT[t]}</span></span>`).join(' ')}</div><p class="ih-h"><a href="${esc(s.href)}#impact">${esc(s.ih)}</a></p></div>`;
+    const ihead = (s, big) => `<div class="ih ih-after${big ? ' ih-big' : ''}"><div class="ih-chips">${(s.it || []).map((t) => `<span class="ib-chip ib-${t}">${ITI[t]}<span>${IT[t]}</span></span>`).join(' ')}</div><p class="ih-h"><a href="${esc(s.href)}#impact">${esc(s.ih)}</a></p></div>`;
     const FLAG = { 'Australia': 'au', 'Canada': 'ca', 'Germany': 'de', 'Ghana': 'gh', 'Ireland': 'ie', 'Israel': 'il', 'Netherlands': 'nl', 'Portugal': 'pt', 'South Africa': 'za', 'Spain': 'es', 'United Kingdom': 'gb', 'United States': 'us' };
     const place = (s) => {
       const [, country = '', year = ''] = s.meta.split(' · ');
@@ -72,16 +72,16 @@
         <a class="fc-img" href="${esc(s.href)}" tabindex="-1" aria-hidden="true">${art(s, 'st-img')}</a>
         <div class="fc-body">
           <div class="fc-logo">${pubs(s)}${place(s)}</div>
+          <h2 class="fc-t"><a href="${esc(s.href)}">${esc(s.title)}</a></h2>
           ${s.ih ? ihead(s, true) : ''}
-          <h2 class="fc-t${s.ih ? ' fc-t2' : ''}"><a href="${esc(s.href)}">${esc(s.title)}</a></h2>
           ${btns(s)}
         </div></article>`;
     const side = (s, kick) => `<article class="tcard">
         <a class="tc-img" href="${esc(s.href)}" tabindex="-1" aria-hidden="true">${art(s, 'st-img')}${watch(s)}</a>
         <div class="tc-body">
           <div class="mc-logo-row tc-logo-row">${pubs(s)}${place(s)}</div>
+          <h3 class="tc-t"><a href="${esc(s.href)}">${esc(s.title)}</a></h3>
           ${s.ih ? ihead(s) : ''}
-          <h3 class="tc-t${s.ih ? ' mc-t2' : ''}"><a href="${esc(s.href)}">${esc(s.title)}</a></h3>
           ${s.ih ? '' : `<p class="tc-x">${esc(s.impact)}</p>`}
           ${btns(s)}
         </div></article>`;
@@ -89,8 +89,8 @@
     const xcard = (s) => `<article class="mcard">
         <a class="mc-img" href="${esc(s.href)}" tabindex="-1" aria-hidden="true">${art(s, 'st-img')}${watch(s)}</a>
         <div class="mc-logo-row">${pubs(s)}${place(s)}</div>
+        <h3 class="mc-t"><a href="${esc(s.href)}">${esc(s.title)}</a></h3>
         ${s.ih ? ihead(s) : ''}
-        <h3 class="mc-t${s.ih ? ' mc-t2' : ''}"><a href="${esc(s.href)}">${esc(s.title)}</a></h3>
         ${s.ih ? '' : `<p class="mc-x">${esc(s.impact)}</p>`}
         ${btns(s)}</article>`;
     const POPULAR = ['story-greenbelt.html', 'story-guptaleaks.html', 'story-poisoned.html', 'story-unfounded.html', 'story-elpais.html', 'story-bickershaw.html', 'story-pfas.html', 'story-ghana.html', 'story-civio.html'];
@@ -299,12 +299,12 @@
     var b = bits(feat);
     var hero = '<section class="mx-sec"><p class="mx-lab mx-red">Featured story</p>' +
       '<a class="mx-hero" href="' + esc(feat.href) + '">' + pic(feat, 'mx-hero-img') + '</a>' +
-      '<h2 class="mx-hero-t"><a href="' + esc(feat.href) + '">' + esc(feat.ih || feat.title) + '</a></h2>' +
+      '<h2 class="mx-hero-t"><a href="' + esc(feat.href) + '">' + esc(feat.title) + '</a></h2>' +
       '<div class="mx-by"><span>By</span>' + logos(feat) + '</div>' +
-      '<p class="mx-deck">' + esc(feat.title) + '</p>' +
+      (feat.ih ? '<p class="mx-deck">' + esc(feat.ih) + '</p>' : '') +
       chips(feat) + '</section>';
-    var sq = function(s){ var x = bits(s); return '<a class="mx-sq" href="' + esc(s.href) + '">' + pic(s, 'mx-sq-img') + (s.video ? '<span class="mx-play" aria-hidden="true"></span>' : '') + clogos(s) + '<span class="mx-sq-t">' + esc(s.ih || s.title) + '</span>' + chips(s) + '</a>'; };
-    var wide = function(s){ var x = bits(s); return '<a class="mx-wc" href="' + esc(s.href) + '">' + pic(s, 'mx-wc-img') + (s.video ? '<span class="mx-play" aria-hidden="true"></span>' : '') + clogos(s) + '<span class="mx-wc-t">' + esc(s.ih || s.title) + '</span>' + chips(s) + '</a>'; };
+    var sq = function(s){ var x = bits(s); return '<a class="mx-sq" href="' + esc(s.href) + '">' + pic(s, 'mx-sq-img') + (s.video ? '<span class="mx-play" aria-hidden="true"></span>' : '') + clogos(s) + '<span class="mx-sq-t">' + esc(s.title) + '</span>' + chips(s) + '</a>'; };
+    var wide = function(s){ var x = bits(s); return '<a class="mx-wc" href="' + esc(s.href) + '">' + pic(s, 'mx-wc-img') + (s.video ? '<span class="mx-play" aria-hidden="true"></span>' : '') + clogos(s) + '<span class="mx-wc-t">' + esc(s.title) + '</span>' + (s.ih ? '<span class="mx-wc-i">' + esc(s.ih) + '</span>' : '') + chips(s) + '</a>'; };
     var rest = data.filter(function(s){ return s !== feat; });
     var latest = '<section class="mx-sec mx-latest"><a class="mx-lab mx-lab-link" href="stories.html">Latest ' + IC.chev + '</a><div class="mx-row">' + rest.slice(0, 8).map(sq).join('') + '</div></section>';
     var pkg = '';
